@@ -1,3 +1,4 @@
+
 ```javascript
 // ========================================
 // GUEST ROLE ASSIGNMENTS
@@ -79,13 +80,12 @@ const guests = {
 
 // ========================================
 // NAME NORMALIZATION
-// Ignores letter case and extra spaces
 // ========================================
 
 function normalizeName(name) {
   return name
     .normalize("NFKC")
-    .toLowerCase()
+    .toLocaleLowerCase()
     .trim()
     .replace(/\s+/g, " ");
 }
@@ -95,131 +95,123 @@ function normalizeName(name) {
 // GUEST ROLE CHECKER
 // ========================================
 
-const roleForm = document.getElementById("roleForm");
-const guestNameInput = document.getElementById("guestName");
-const roleResult = document.getElementById("roleResult");
+document.addEventListener("DOMContentLoaded", function () {
+  const roleForm = document.getElementById("roleForm");
+  const guestName = document.getElementById("guestName");
+  const roleResult = document.getElementById("roleResult");
 
-if (roleForm && guestNameInput && roleResult) {
-  roleForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+  if (roleForm && guestName && roleResult) {
+    roleForm.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-    const enteredName = normalizeName(guestNameInput.value);
+      const enteredName = normalizeName(guestName.value);
 
-    roleResult.replaceChildren();
+      roleResult.replaceChildren();
 
-    if (!enteredName) {
-      showMessage(
-        "Enter Your Name",
-        "Please enter your full name."
+      if (!enteredName) {
+        showNotFound("Please enter your full name.");
+        return;
+      }
+
+      const matchedGuest = Object.entries(guests).find(
+        ([name]) => normalizeName(name) === enteredName
       );
-      return;
-    }
 
-    const guestEntry = Object.entries(guests).find(
-      ([name]) => normalizeName(name) === enteredName
-    );
-
-    if (!guestEntry) {
-      showMessage(
-        "Name Not Found",
-        "We couldn't find your name on the guest list. Please check your spelling and try again."
-      );
-      return;
-    }
-
-    const [matchedName, assignedRoles] = guestEntry;
-
-    const card = document.createElement("div");
-    card.className = "result-card";
-
-    const heading = document.createElement("h3");
-    heading.textContent = `Welcome, ${matchedName}!`;
-
-    const message = document.createElement("p");
-    message.className = "result-message";
-    message.textContent = "You have been assigned to:";
-
-    card.appendChild(heading);
-    card.appendChild(message);
-
-    assignedRoles.forEach(function(role) {
-      const roleLabel = document.createElement("span");
-      roleLabel.className = "result-role";
-      roleLabel.textContent = role;
-      card.appendChild(roleLabel);
+      if (matchedGuest) {
+        const roles = matchedGuest[1];
+        showRoles(roles);
+      } else {
+        showNotFound(
+          "We couldn't find your name. Please check your spelling and try again."
+        );
+      }
     });
 
-    roleResult.appendChild(card);
-  });
-} else {
-  console.error(
-    "Guest checker elements not found. Check roleForm, guestName, and roleResult in index.html."
-  );
-}
+    function showRoles(roles) {
+      const card = document.createElement("div");
+      card.className = "result-card";
 
+      const heading = document.createElement("h3");
+      heading.textContent = "You're on the list!";
 
-// ========================================
-// GUEST CHECKER MESSAGE
-// ========================================
+      const message = document.createElement("p");
+      message.textContent = "Your assigned role(s):";
 
-function showMessage(title, messageText) {
-  if (!roleResult) return;
+      const list = document.createElement("ul");
 
-  const card = document.createElement("div");
-  card.className = "result-card";
+      roles.forEach(function (role) {
+        const item = document.createElement("li");
+        item.textContent = role;
+        list.appendChild(item);
+      });
 
-  const heading = document.createElement("h3");
-  heading.textContent = title;
+      card.appendChild(heading);
+      card.appendChild(message);
+      card.appendChild(list);
 
-  const message = document.createElement("p");
-  message.className = "result-message";
-  message.textContent = messageText;
+      roleResult.appendChild(card);
+    }
 
-  card.appendChild(heading);
-  card.appendChild(message);
+    function showNotFound(messageText) {
+      const message = document.createElement("div");
+      message.className = "not-found";
+      message.textContent = messageText;
 
-  roleResult.appendChild(card);
-}
-
-
-// ========================================
-// EVENT COUNTDOWN
-// JANUARY 16, 2027 · 6:00 PM PHILIPPINE TIME
-// ========================================
-
-function updateCountdown() {
-  const eventDate = new Date(
-    "2027-01-16T18:00:00+08:00"
-  ).getTime();
-
-  const difference = eventDate - Date.now();
-
-  const countdown = document.getElementById("countdown");
-
-  if (!countdown) return;
-
-  if (difference <= 0) {
-    countdown.innerHTML =
-      '<p class="countdown-finished">The celebration has begun!</p>';
-    return;
+      roleResult.appendChild(message);
+    }
   }
 
-  const values = {
-    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((difference / (1000 * 60)) % 60),
-    seconds: Math.floor((difference / 1000) % 60)
-  };
 
-  Object.entries(values).forEach(function([id, value]) {
-    const element = document.getElementById(id);
+  // ========================================
+  // EVENT COUNTDOWN
+  // ========================================
 
-    if (element) {
-      element.textContent = String(value).padStart(2, "0");
+  const eventDate = new Date("2027-01-16T18:00:00+08:00").getTime();
+
+  const daysElement = document.getElementById("days");
+  const hoursElement = document.getElementById("hours");
+  const minutesElement = document.getElementById("minutes");
+  const secondsElement = document.getElementById("seconds");
+
+  function updateCountdown() {
+    if (
+      !daysElement ||
+      !hoursElement ||
+      !minutesElement ||
+      !secondsElement
+    ) {
+      return;
     }
-  });
-}
 
-updateCountdown();
-setInterval(updateCountdown, 1000);
+    const now = Date.now();
+    const difference = eventDate - now;
+
+    if (difference <= 0) {
+      daysElement.textContent = "00";
+      hoursElement.textContent = "00";
+      minutesElement.textContent = "00";
+      secondsElement.textContent = "00";
+      return;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+      (difference / (1000 * 60 * 60)) % 24
+    );
+    const minutes = Math.floor(
+      (difference / (1000 * 60)) % 60
+    );
+    const seconds = Math.floor(
+      (difference / 1000) % 60
+    );
+
+    daysElement.textContent = String(days).padStart(2, "0");
+    hoursElement.textContent = String(hours).padStart(2, "0");
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+    secondsElement.textContent = String(seconds).padStart(2, "0");
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+});
 ```
