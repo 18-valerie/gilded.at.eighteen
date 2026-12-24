@@ -48,9 +48,9 @@ const guests = {
   "cedric paolo pamplona": ["18 Roses"],
   "prince allaine omila": ["18 Roses", "18 Shots"],
   "khenjie niño ngojo": ["18 Roses"],
-  "eduardo d. bergavera, sr.": ["18 Roses"],
+  "eduardo bergavera, sr.": ["18 Roses"],
   "jay aldrin cainglet": ["18 Roses"],
-  "eduardo d. bergavera, jr.": ["18 Roses"],
+  "eduardo bergavera, jr.": ["18 Roses"],
 
   // 18 CANDLES
   "frances marvie padayao": ["18 Candles", "18 Shots"],
