@@ -1,4 +1,4 @@
-
+</html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,48 +7,74 @@
   <meta name="theme-color" content="#f8f2e9">
   <title>Valerie: Gilded at 18 | Debut Invitation</title>
   <meta name="description" content="You are invited to celebrate a special debut on January 16, 2027.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
   <header class="topbar">
-    <a class="monogram" href="#home">A G C</a>
-    <nav>
+    <a class="monogram" href="#home" aria-label="Back to home">A G C</a>
+
+    <nav aria-label="Main navigation">
       <a href="#details">THE DETAILS</a>
       <a href="#countdown-section">COUNTDOWN</a>
       <a href="#venue">VENUE</a>
       <a href="#guest-search">YOUR ROLE</a>
     </nav>
+
     <a class="nav-rsvp" href="https://docs.google.com/forms/d/e/1FAIpQLSdXuJvK-xT2EVMdQuvE9BmpOmVt2cB0CozvXGaFIQFNWeCqhw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">RSVP</a>
   </header>
 
   <main>
     <section class="hero" id="home">
+
       <div class="hero-frame">
         <p class="eyebrow">A NIGHT TO REMEMBER</p>
         <div class="ornament">✦</div>
         <p class="hero-small">PLEASE JOIN US IN CELEBRATING</p>
+
         <h1>A Golden<br><em>Celebration</em></h1>
+
         <div class="gold-line"></div>
+
         <p class="hero-date">JANUARY 16, 2027 <span>·</span> 6:00 IN THE EVENING</p>
         <p class="hero-note">An evening of gratitude, laughter, and beautiful memories.</p>
+
         <a class="gold-button" href="#details">EXPLORE THE INVITATION</a>
       </div>
+
+      <!-- CUSTOM BACKGROUND IMAGE UPLOADER -->
+      <div class="background-controls">
+        <label for="backgroundUpload">✦ CHANGE BACKGROUND</label>
+        <input
+          type="file"
+          id="backgroundUpload"
+          accept="image/*"
+          aria-label="Choose your own background image"
+        >
+        <button type="button" id="removeBackground" hidden>
+          REMOVE IMAGE
+        </button>
+      </div>
+
       <div class="hero-side-note">A SPECIAL OCCASION · 2027</div>
     </section>
 
     <section class="intro section-padding" id="details">
       <p class="eyebrow">WITH LOVE AND GRATITUDE</p>
       <h2>It would mean so much<br>to have you <em>there.</em></h2>
+
       <p class="intro-copy">
         Some moments become more meaningful because of the people
         we share them with. Join us for an evening filled with
         celebration, warmth, and memories to treasure.
       </p>
+
       <div class="details-grid">
         <div class="detail-item">
           <span class="detail-number">01</span>
@@ -56,12 +82,14 @@
           <h3>January 16, 2027</h3>
           <p>Saturday</p>
         </div>
+
         <div class="detail-item">
           <span class="detail-number">02</span>
           <p class="eyebrow">TIME</p>
           <h3>6:00 PM</h3>
           <p>Philippine Time</p>
         </div>
+
         <div class="detail-item">
           <span class="detail-number">03</span>
           <p class="eyebrow">VENUE</p>
@@ -71,27 +99,72 @@
       </div>
     </section>
 
+    <section class="photo-section section-padding" id="photos">
+      <p class="eyebrow">A FEW BEAUTIFUL MOMENTS</p>
+      <h2>Little glimpses <em>of the celebration.</em></h2>
+
+      <label for="photoUpload" class="gold-button photo-upload-button">
+        ADD YOUR PHOTOS
+      </label>
+
+      <input
+        type="file"
+        id="photoUpload"
+        accept="image/*"
+        multiple
+        hidden
+      >
+
+      <div id="photoPreview" class="photo-preview" aria-live="polite"></div>
+    </section>
+
     <section class="countdown-section section-padding" id="countdown-section">
       <p class="eyebrow">UNTIL THE BIG NIGHT</p>
       <h2>The countdown <em>begins.</em></h2>
+
       <div class="countdown" id="countdown">
-        <div class="time-unit"><span id="days">00</span><small>DAYS</small></div>
-        <div class="time-unit"><span id="hours">00</span><small>HOURS</small></div>
-        <div class="time-unit"><span id="minutes">00</span><small>MINUTES</small></div>
-        <div class="time-unit"><span id="seconds">00</span><small>SECONDS</small></div>
+        <div class="time-unit">
+          <span id="days">00</span>
+          <small>DAYS</small>
+        </div>
+
+        <div class="time-unit">
+          <span id="hours">00</span>
+          <small>HOURS</small>
+        </div>
+
+        <div class="time-unit">
+          <span id="minutes">00</span>
+          <small>MINUTES</small>
+        </div>
+
+        <div class="time-unit">
+          <span id="seconds">00</span>
+          <small>SECONDS</small>
+        </div>
       </div>
+
       <p class="countdown-caption">A beautiful evening is on its way.</p>
     </section>
 
     <section class="venue section-padding" id="venue">
       <p class="eyebrow">WHERE WE'LL MEET</p>
       <h2>Find your way <em>to us.</em></h2>
+
       <div class="venue-card">
         <div class="venue-mark">✦</div>
         <p class="eyebrow">THE CELEBRATION WILL BE HELD AT</p>
         <h3>Sandara's Terrace<br>Events Place Rental</h3>
         <p class="venue-description">We look forward to welcoming you.</p>
-        <a class="gold-button" href="https://share.google/H7dQMWgpDi8cfbBAf" target="_blank" rel="noopener noreferrer">VIEW MAP & GET DIRECTIONS</a>
+
+        <a
+          class="gold-button"
+          href="https://www.google.com/maps/search/?api=1&amp;query=Sandara%27s%20Terrace%20Events%20Place%20Rental"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          VIEW MAP &amp; GET DIRECTIONS
+        </a>
       </div>
     </section>
 
@@ -102,9 +175,21 @@
 
       <form id="roleForm" class="guest-form">
         <label for="guestName">YOUR FULL NAME</label>
-        <input id="guestName" name="guestName" type="text" placeholder="Enter your name" autocomplete="name" required>
-        <button class="gold-button search-button" type="submit">FIND MY ROLE</button>
+
+        <input
+          id="guestName"
+          name="guestName"
+          type="text"
+          placeholder="Enter your name"
+          autocomplete="name"
+          required
+        >
+
+        <button class="gold-button search-button" type="submit">
+          FIND MY ROLE
+        </button>
       </form>
+
       <div id="roleResult" class="role-result" aria-live="polite"></div>
     </section>
 
@@ -112,7 +197,15 @@
       <p class="eyebrow">KINDLY RESPOND</p>
       <h2>We hope to see <em>you there.</em></h2>
       <p>Your presence will make this celebration even more special.</p>
-      <a class="gold-button" href="https://docs.google.com/forms/d/e/1FAIpQLSdXuJvK-xT2EVMdQuvE9BmpOmVt2cB0CozvXGaFIQFNWeCqhw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">CONFIRM YOUR ATTENDANCE</a>
+
+      <a
+        class="gold-button"
+        href="https://docs.google.com/forms/d/e/1FAIpQLSdXuJvK-xT2EVMdQuvE9BmpOmVt2cB0CozvXGaFIQFNWeCqhw/viewform?usp=publish-editor"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        CONFIRM YOUR ATTENDANCE
+      </a>
     </section>
   </main>
 
