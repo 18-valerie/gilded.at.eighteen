@@ -1,4 +1,4 @@
-</html>```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +10,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./style.css">
@@ -32,9 +31,9 @@
     </nav>
   </header>
 
-
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-overlay"></div>
 
     <div class="hero-content">
       <p class="hero-note">A GOLDEN CELEBRATION</p>
@@ -48,40 +47,21 @@
       </a>
     </div>
 
-    <div class="background-controls">
-      <label for="backgroundUpload">
-        ✦ CHANGE BACKGROUND
-      </label>
-
-      <input
-        type="file"
-        id="backgroundUpload"
-        accept="image/*"
-        aria-label="Choose your own background image"
-      >
-
-      <button type="button" id="removeBackground" hidden>
-        REMOVE IMAGE
-      </button>
-    </div>
-
+    <span class="hero-decoration">✦</span>
   </section>
-
 
   <!-- EVENT DETAILS -->
   <section class="section" id="details">
-
     <p class="section-label">THE OCCASION</p>
-
     <h2>A Night to Remember</h2>
 
     <p class="section-description">
-      Eighteen years, countless memories, and a new chapter worth celebrating.
-      Join me for an evening of love, laughter, and golden moments.
+      Eighteen years, countless memories, and a new chapter worth
+      celebrating. Join me for an evening of love, laughter, and
+      golden moments.
     </p>
 
     <div class="details-grid">
-
       <div class="detail-card">
         <span>DATE</span>
         <h3>January 16, 2027</h3>
@@ -96,50 +76,31 @@
         <span>DRESS CODE</span>
         <h3>Formal Attire</h3>
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- PHOTO GALLERY -->
+  <!-- GALLERY -->
   <section class="section gallery-section" id="photos">
-
     <p class="section-label">MOMENTS & MEMORIES</p>
-
     <h2>A Little Glimpse</h2>
 
     <p class="section-description">
       A collection of memories worth keeping.
     </p>
 
-    <div class="photo-upload-area">
-      <label for="photoUpload">
-        ✦ ADD PHOTOS
-      </label>
-
-      <input
-        type="file"
-        id="photoUpload"
-        accept="image/*"
-        multiple
-      >
+    <div class="photo-gallery">
+      <img src="./images/photo-1.jpg" alt="Valerie's photo">
+      <img src="./images/photo-2.jpg" alt="Valerie's photo">
+      <img src="./images/photo-3.jpg" alt="Valerie's photo">
     </div>
-
-    <div class="photo-preview" id="photoPreview"></div>
-
   </section>
-
 
   <!-- COUNTDOWN -->
   <section class="section countdown-section" id="countdown-section">
-
     <p class="section-label">THE BIG DAY IS APPROACHING</p>
-
     <h2>Counting Down</h2>
 
     <div class="countdown-grid" id="countdown">
-
       <div class="countdown-item">
         <h3 id="days">00</h3>
         <span>DAYS</span>
@@ -159,17 +120,12 @@
         <h3 id="seconds">00</h3>
         <span>SECONDS</span>
       </div>
-
     </div>
-
   </section>
-
 
   <!-- VENUE -->
   <section class="section venue-section" id="venue">
-
     <p class="section-label">WHERE WE'LL MEET</p>
-
     <h2>The Venue</h2>
 
     <h3>Sandara's Terrace Events Place Rental</h3>
@@ -186,15 +142,11 @@
     >
       VIEW LOCATION
     </a>
-
   </section>
-
 
   <!-- GUEST ROLE CHECKER -->
   <section class="section guest-section" id="guest-search">
-
     <p class="section-label">A SPECIAL PART OF THE CELEBRATION</p>
-
     <h2>Find Your Role</h2>
 
     <p class="section-description">
@@ -202,7 +154,6 @@
     </p>
 
     <form class="guest-form" id="roleForm">
-
       <label for="guestName">YOUR FULL NAME</label>
 
       <input
@@ -217,7 +168,6 @@
       <button type="submit" class="gold-button search-button">
         CHECK MY ROLE
       </button>
-
     </form>
 
     <div
@@ -225,15 +175,11 @@
       id="roleResult"
       aria-live="polite"
     ></div>
-
   </section>
-
 
   <!-- RSVP -->
   <section class="section rsvp-section" id="rsvp">
-
     <p class="section-label">KINDLY RESPOND</p>
-
     <h2>Will You Join Us?</h2>
 
     <p class="section-description">
@@ -249,9 +195,7 @@
     >
       CONFIRM ATTENDANCE
     </a>
-
   </section>
-
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -259,9 +203,6 @@
     <span>✦ JANUARY 16, 2027 ✦</span>
   </footer>
 
-
-  <!-- JAVASCRIPT -->
   <script src="./script.js"></script>
-
 </body>
 </html>
