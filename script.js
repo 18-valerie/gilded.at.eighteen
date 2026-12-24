@@ -1,4 +1,4 @@
-
+```javascript
 // ========================================
 // GUEST ROLE ASSIGNMENTS
 // ========================================
@@ -20,9 +20,9 @@ const guests = {
   "cedric paolo pamplona": ["18 Roses"],
   "prince allaine omila": ["18 Roses", "18 Shots"],
   "khenjie niño ngojo": ["18 Roses"],
-  "eduardo bergavera, sr.": ["18 Roses"],
+  "eduardo d. bergavera, sr.": ["18 Roses"],
   "jay aldrin cainglet": ["18 Roses"],
-  "eduardo bergavera, jr.": ["18 Roses"],
+  "eduardo d. bergavera, jr.": ["18 Roses"],
 
   // 18 CANDLES
   "frances marvie padayao": ["18 Candles", "18 Shots"],
@@ -79,7 +79,7 @@ const guests = {
 
 // ========================================
 // NAME NORMALIZATION
-// Ignores capitalization and extra spaces
+// Ignores letter case and extra spaces
 // ========================================
 
 function normalizeName(name) {
@@ -99,30 +99,13 @@ const roleForm = document.getElementById("roleForm");
 const guestNameInput = document.getElementById("guestName");
 const roleResult = document.getElementById("roleResult");
 
-function showMessage(title, messageText) {
-  if (!roleResult) return;
-
-  const card = document.createElement("div");
-  card.className = "result-card";
-
-  const heading = document.createElement("h3");
-  heading.textContent = title;
-
-  const message = document.createElement("p");
-  message.className = "result-message";
-  message.textContent = messageText;
-
-  card.appendChild(heading);
-  card.appendChild(message);
-
-  roleResult.replaceChildren(card);
-}
-
 if (roleForm && guestNameInput && roleResult) {
   roleForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const enteredName = normalizeName(guestNameInput.value);
+
+    roleResult.replaceChildren();
 
     if (!enteredName) {
       showMessage(
@@ -139,7 +122,7 @@ if (roleForm && guestNameInput && roleResult) {
     if (!guestEntry) {
       showMessage(
         "Name Not Found",
-        "We couldn't find your name. Please check your spelling and try again."
+        "We couldn't find your name on the guest list. Please check your spelling and try again."
       );
       return;
     }
@@ -166,17 +149,41 @@ if (roleForm && guestNameInput && roleResult) {
       card.appendChild(roleLabel);
     });
 
-    roleResult.replaceChildren(card);
+    roleResult.appendChild(card);
   });
 } else {
   console.error(
-    "Guest checker could not start. Check roleForm, guestName, and roleResult in index.html."
+    "Guest checker elements not found. Check roleForm, guestName, and roleResult in index.html."
   );
 }
 
 
 // ========================================
-// LIVE COUNTDOWN
+// GUEST CHECKER MESSAGE
+// ========================================
+
+function showMessage(title, messageText) {
+  if (!roleResult) return;
+
+  const card = document.createElement("div");
+  card.className = "result-card";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const message = document.createElement("p");
+  message.className = "result-message";
+  message.textContent = messageText;
+
+  card.appendChild(heading);
+  card.appendChild(message);
+
+  roleResult.appendChild(card);
+}
+
+
+// ========================================
+// EVENT COUNTDOWN
 // JANUARY 16, 2027 · 6:00 PM PHILIPPINE TIME
 // ========================================
 
@@ -193,7 +200,7 @@ function updateCountdown() {
 
   if (difference <= 0) {
     countdown.innerHTML =
-      '<p class="countdown-caption">The celebration has begun!</p>';
+      '<p class="countdown-finished">The celebration has begun!</p>';
     return;
   }
 
@@ -215,3 +222,4 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+```
