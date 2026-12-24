@@ -1,10 +1,11 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FFFCF6">
+  <meta name="theme-color" content="#B18A3D">
+  <meta name="description" content="Join us in celebrating Valerie's eighteenth birthday — Gilded at 18.">
   <title>Valerie | Gilded at 18</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,11 +16,10 @@
 </head>
 
 <body>
-
   <header class="navbar">
-    <a href="#" class="logo">V<span>.</span></a>
-    <nav>
-      <a href="#details">The Celebration</a>
+    <a href="#" class="logo" aria-label="Valerie home">V<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#details">Celebration</a>
       <a href="#photos">Gallery</a>
       <a href="#countdown-section">Countdown</a>
       <a href="#venue">Venue</a>
@@ -35,18 +35,18 @@
         <p class="hero-kicker">AN EVENING OF GOLDEN MOMENTS</p>
         <p class="hero-pretitle">You're warmly invited to celebrate</p>
         <h1>Valerie's<br><span>Gilded at 18</span></h1>
-        <div class="hero-ornament">✦ ───── ✦ ───── ✦</div>
+        <div class="hero-ornament" aria-hidden="true">❧ ───── ✦ ───── ❧</div>
         <p class="hero-note">A GOLDEN CELEBRATION</p>
-        <p class="hero-date">JANUARY 16, 2027 <span>•</span> 6:00 PM</p>
+        <p class="hero-date">JANUARY 16, 2027 <span>·</span> 6:00 PM</p>
         <a href="#details" class="gold-button">EXPLORE THE INVITATION</a>
       </div>
     </section>
 
-    <!-- INTRODUCTION -->
+    <!-- INTRODUCTION AND DETAILS -->
     <section class="section introduction" id="details">
       <p class="section-label">A SPECIAL MILESTONE</p>
-      <h2>Eighteen & Everlasting</h2>
-      <div class="ornament">✦</div>
+      <h2>Eighteen &amp; Everlasting</h2>
+      <div class="ornament" aria-hidden="true">❧</div>
       <p class="section-description">
         Eighteen years of growing, dreaming, and collecting memories.
         I'd love to celebrate this new chapter with the people who have
@@ -82,15 +82,15 @@
     <section class="section gallery-section" id="photos">
       <p class="section-label">FRAGMENTS OF HER STORY</p>
       <h2>Through the Years</h2>
-      <div class="ornament">✦</div>
+      <div class="ornament" aria-hidden="true">❧</div>
       <p class="section-description">
         A few memories, a little nostalgia, and everything worth keeping.
       </p>
 
       <div class="photo-gallery">
-        <img src="./images/photo-1.jpg" alt="Valerie memory one">
-        <img src="./images/photo-2.jpg" alt="Valerie memory two">
-        <img src="./images/photo-3.jpg" alt="Valerie memory three">
+        <img src="./images/photo-1.jpg" alt="Valerie memory one" loading="lazy">
+        <img src="./images/photo-2.jpg" alt="Valerie memory two" loading="lazy">
+        <img src="./images/photo-3.jpg" alt="Valerie memory three" loading="lazy">
       </div>
     </section>
 
@@ -98,9 +98,9 @@
     <section class="section countdown-section" id="countdown-section">
       <p class="section-label">UNTIL THE BIG DAY</p>
       <h2>The Wait Is Almost Over</h2>
-      <div class="ornament">✦</div>
+      <div class="ornament" aria-hidden="true">❧</div>
 
-      <div class="countdown-grid" id="countdown">
+      <div class="countdown-grid" id="countdown" aria-label="Countdown to the celebration">
         <div class="countdown-item">
           <strong id="days">00</strong>
           <span>DAYS</span>
@@ -118,13 +118,17 @@
           <span>SECONDS</span>
         </div>
       </div>
+
+      <p class="countdown-caption" id="countdown-message" aria-live="polite">
+        A beautiful evening is on its way.
+      </p>
     </section>
 
     <!-- VENUE -->
     <section class="section venue-section" id="venue">
       <p class="section-label">THE PLACE</p>
       <h2>Where We Gather</h2>
-      <div class="ornament">✦</div>
+      <div class="ornament" aria-hidden="true">❧</div>
 
       <div class="venue-content">
         <p class="venue-eyebrow">THE CELEBRATION WILL BE HELD AT</p>
@@ -145,7 +149,7 @@
     <section class="section guest-section" id="guest-search">
       <p class="section-label">A PLACE RESERVED FOR YOU</p>
       <h2>Find Your Role</h2>
-      <div class="ornament">✦</div>
+      <div class="ornament" aria-hidden="true">❧</div>
       <p class="section-description">
         Enter your full name to see your special part in the celebration.
       </p>
@@ -156,7 +160,7 @@
           type="text"
           id="guestName"
           name="guestName"
-          placeholder="Type your full name here (no middle initial)"
+          placeholder="Type your full name here"
           autocomplete="name"
           required
         >
@@ -170,7 +174,7 @@
     <section class="section rsvp-section" id="rsvp">
       <p class="section-label">KINDLY RESPOND</p>
       <h2>Save Your Place</h2>
-      <div class="ornament">✦</div>
+      <div class="ornament" aria-hidden="true">❧</div>
       <p class="section-description">
         Your presence would make this milestone even more special.
         Kindly confirm your attendance.
@@ -186,12 +190,12 @@
   </main>
 
   <footer class="footer">
-    <div class="footer-ornament">✦</div>
+    <div class="footer-ornament" aria-hidden="true">❧</div>
+    <p class="footer-title">A Golden Celebration</p>
     <p>WITH LOVE, FOR VALERIE</p>
     <span>JANUARY 16, 2027 · GILDED AT 18</span>
   </footer>
 
-  <script src="./script.js"></script>
+  <script src="./script.js" defer></script>
 </body>
 </html>
-```
