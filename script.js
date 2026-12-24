@@ -1,4 +1,8 @@
 }
+// ========================================
+// GUEST ROLE ASSIGNMENTS
+// ========================================
+
 const guests = {
   // 18 ROSES
   "vladimir bergavera": ["18 Roses"],
@@ -72,65 +76,120 @@ const guests = {
   "edlyn misa": ["18 Shots"]
 };
 
-const form = document.getElementById("roleForm");
-const nameInput = document.getElementById("guestName");
-const result = document.getElementById("roleResult");
 
-form.addEventListener("submit", function(event) {
+// ========================================
+// GUEST NAME SEARCH
+// ========================================
+
+const roleForm = document.getElementById("roleForm");
+const guestNameInput = document.getElementById("guestName");
+const roleResult = document.getElementById("roleResult");
+
+function normalizeName(name) {
+  return name
+    .trim()
+    .toLocaleLowerCase()
+    .replace(/\s+/g, " ");
+}
+
+roleForm.addEventListener("submit", function(event) {
   event.preventDefault();
 
-  const name = nameInput.value
-    .trim()
-    .toLocaleLowerCase();
+  const enteredName = normalizeName(guestNameInput.value);
+  const assignedRoles = guests[enteredName];
 
-  result.hidden = false;
-  result.classList.remove("error");
-  result.replaceChildren();
+  roleResult.innerHTML = "";
 
-  if (!name) {
-    showError("Please enter your name.");
+  if (!assignedRoles) {
+    roleResult.innerHTML = `
+      <div class="result-card">
+        <h3>Name Not Found</h3>
+        <p class="result-message">
+          We couldn't find that name. Please check your spelling
+          and try again.
+        </p>
+      </div>
+    `;
     return;
   }
 
-  const roles = guests[name];
+  const displayName = guestNameInput.value.trim();
 
-  if (!roles) {
-    showError(
-      "We couldn't find your name. Please check your spelling or contact the organizer."
-    );
-    return;
-  }
-
-  const label = document.createElement("div");
-  label.className = "result-label";
-  label.textContent =
-    roles.length > 1
-      ? "YOUR ASSIGNED ROLES"
-      : "YOUR ASSIGNED ROLE";
-
-  result.appendChild(label);
-
-  roles.forEach(function(role) {
-    const heading = document.createElement("h3");
-    heading.textContent = role;
-    result.appendChild(heading);
-  });
-
-  const message = document.createElement("p");
-  message.textContent =
-    "We're excited to have you as part of this special celebration!";
-
-  result.appendChild(message);
-});
-
-function showError(message) {
-  result.classList.add("error");
+  const resultCard = document.createElement("div");
+  resultCard.className = "result-card";
 
   const heading = document.createElement("h3");
-  heading.textContent = "Name not found";
+  heading.textContent = `Welcome, ${displayName}!`;
 
-  const paragraph = document.createElement("p");
-  paragraph.textContent = message;
+  const message = document.createElement("p");
+  message.className = "result-message";
+  message.textContent = "You have been assigned to:";
 
-  result.append(heading, paragraph);
+  resultCard.appendChild(heading);
+  resultCard.appendChild(message);
+
+  assignedRoles.forEach(function(role) {
+    const roleLabel = document.createElement("span");
+    roleLabel.className = "result-role";
+    roleLabel.textContent = role;
+    resultCard.appendChild(roleLabel);
+  });
+
+  roleResult.appendChild(resultCard);
+});
+
+
+// ========================================
+// LIVE COUNTDOWN
+// January 16, 2027 · 6:00 PM Philippine Time
+// ========================================
+
+function updateCountdown() {
+  const eventDate = new Date(
+    "2027-01-16T18:00:00+08:00"
+  ).getTime();
+
+  const now = Date.now();
+  const difference = eventDate - now;
+
+  const countdown = document.getElementById("countdown");
+
+  if (!countdown) return;
+
+  if (difference <= 0) {
+    countdown.innerHTML =
+      '<p class="countdown-caption">The celebration has begun!</p>';
+    return;
+  }
+
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
 }
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
