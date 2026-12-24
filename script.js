@@ -1,6 +1,7 @@
-// ========================================
-// ALWAYS START AT THE TOP OF THE PAGE
-// ========================================
+
+ // ========================================
+ // ALWAYS START AT THE TOP OF THE PAGE
+ // ========================================
 
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
@@ -139,8 +140,15 @@ if (roleForm && guestNameInput && roleResult) {
     const assignedRoles = guests[enteredName];
 
     if (assignedRoles) {
+      const safeName = guestNameInput.value.trim()
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
       roleResult.innerHTML = `
-        <p>Welcome!</p>
+        <p>Welcome, ${safeName}!</p>
         <p>Your assigned role${assignedRoles.length > 1 ? "s are" : " is"}:</p>
         <strong>${assignedRoles.join(" & ")}</strong>
       `;
@@ -186,7 +194,7 @@ function updateCountdown() {
     secondsElement.textContent = "00";
 
     if (countdownElement) {
-      countdownElement.innerHTML = "The celebration has begun!";
+      countdownElement.textContent = "The celebration has begun!";
     }
 
     return;
