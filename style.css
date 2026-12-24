@@ -1,7 +1,7 @@
-```css
+
 /* ========================================
+   VALERIE — GILDED AT 18
    ORIGINAL COLOR PALETTE
-   DO NOT CHANGE
 ======================================== */
 
 :root {
@@ -17,10 +17,6 @@
   --line: rgba(196, 154, 58, 0.45);
 }
 
-/* ========================================
-   RESET
-======================================== */
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -29,7 +25,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 85px;
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -39,68 +35,42 @@ body {
   line-height: 1.7;
 }
 
-img {
-  display: block;
-  max-width: 100%;
-}
-
 a {
   color: inherit;
   text-decoration: none;
 }
 
-button,
-input {
-  font: inherit;
-}
-
-::selection {
-  background: var(--nude);
-  color: var(--ink);
-}
-
-/* ========================================
-   TYPOGRAPHY
-======================================== */
-
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   font-family: "Cormorant Garamond", serif;
   font-weight: 500;
-  line-height: 1.05;
+  line-height: 1.1;
 }
 
-h1 i,
-h2 i {
+h1 i, h2 i {
   color: var(--gold-dark);
   font-weight: 400;
 }
 
 h2 {
-  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
 }
 
 .eyebrow {
   color: var(--gold-dark);
-  font-size: 0.68rem;
+  font-size: .68rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: .2em;
 }
 
-/* ========================================
-   HEADER
-======================================== */
+/* HEADER */
 
 .site-header {
-  width: 100%;
   min-height: 76px;
   padding: 12px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
+  gap: 20px;
   background: var(--ivory);
   border-bottom: 1px solid var(--line);
   position: sticky;
@@ -124,30 +94,22 @@ h2 {
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 20px;
 }
 
 .main-nav a {
-  font-size: 0.7rem;
+  color: var(--ink);
+  font-size: .68rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  transition: color 0.2s ease;
 }
 
 .main-nav a:hover {
   color: var(--rose);
 }
 
-.main-nav .nav-rsvp {
-  padding: 9px 17px;
-  border: 1px solid var(--gold);
-  color: var(--gold-dark);
-}
-
-/* ========================================
-   BUTTONS
-======================================== */
+/* BUTTONS */
 
 .gold-button {
   display: inline-flex;
@@ -158,12 +120,12 @@ h2 {
   border: 1px solid var(--gold);
   background: var(--gold);
   color: var(--ivory);
-  font-size: 0.68rem;
+  font-size: .68rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: .12em;
   text-align: center;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: .2s ease;
 }
 
 .gold-button:hover {
@@ -171,53 +133,7 @@ h2 {
   border-color: var(--gold-dark);
 }
 
-/* ========================================
-   BOTANICAL ORNAMENTS
-======================================== */
-
-.hero-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  margin: 23px auto;
-  color: var(--rose);
-}
-
-.hero-ornament span {
-  display: block;
-  width: 65px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.hero-ornament em {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 2.1rem;
-  font-style: normal;
-  line-height: 1;
-}
-
-.ornament {
-  margin: 19px auto;
-  color: var(--rose);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 2.2rem;
-  line-height: 1;
-  text-align: center;
-}
-
-.footer-ornament {
-  margin-bottom: 12px;
-  color: var(--gold);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 2.2rem;
-  line-height: 1;
-}
-
-/* ========================================
-   HERO
-======================================== */
+/* HERO */
 
 .hero {
   min-height: 690px;
@@ -236,7 +152,7 @@ h2 {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(255, 252, 246, 0.72);
+  background: rgba(245, 235, 221, .78);
 }
 
 .hero-content {
@@ -247,22 +163,22 @@ h2 {
 }
 
 .hero h1 {
-  margin: 10px 0 18px;
+  margin: 15px 0;
   color: var(--ink);
   font-size: clamp(4rem, 10vw, 7.5rem);
-  letter-spacing: -0.045em;
+  letter-spacing: -.04em;
 }
 
 .hero h1 i {
   display: inline-block;
-  font-size: 0.82em;
+  font-size: .82em;
 }
 
 .hero-subtitle {
   color: var(--gold-dark);
-  font-size: 0.75rem;
+  font-size: .75rem;
   font-weight: 700;
-  letter-spacing: 0.28em;
+  letter-spacing: .25em;
 }
 
 .hero-date {
@@ -272,8 +188,8 @@ h2 {
   gap: 17px;
   margin: 28px 0 8px;
   color: var(--gold-dark);
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
+  font-size: .75rem;
+  letter-spacing: .15em;
 }
 
 .hero-date strong {
@@ -281,67 +197,68 @@ h2 {
   font-family: "Cormorant Garamond", serif;
   font-size: 3.5rem;
   font-weight: 500;
-  line-height: 1;
 }
 
 .hero-time {
   margin-bottom: 28px;
   color: var(--muted);
-  font-size: 0.7rem;
-  letter-spacing: 0.17em;
+  font-size: .7rem;
+  letter-spacing: .17em;
 }
 
-.hero-side-note {
-  position: absolute;
-  right: 22px;
-  bottom: 25px;
-  color: var(--gold-dark);
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
-  writing-mode: vertical-rl;
+/* ORNAMENT */
+
+.ornament {
+  margin: 18px auto;
+  color: var(--rose);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.3rem;
+  line-height: 1;
+  text-align: center;
 }
 
-/* ========================================
-   GENERAL SECTIONS
-======================================== */
+/* INTRO */
 
-.section-wrap {
-  width: min(1100px, 88%);
-  margin: 0 auto;
-  padding: 105px 0;
-}
-
-.intro-section,
-.guest-section {
+.intro-section {
+  padding: 100px 6%;
+  background: var(--cream);
   text-align: center;
 }
 
 .intro-copy {
   max-width: 590px;
-  margin: 0 auto 48px;
+  margin: 0 auto 42px;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: .92rem;
 }
 
-/* ========================================
-   EVENT DETAILS
-======================================== */
-
 .details-grid {
+  max-width: 1100px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border: 1px solid var(--line);
+  background: var(--ivory);
 }
 
 .detail-card {
   min-height: 230px;
-  padding: 30px 22px;
+  padding: 34px 22px;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  background: var(--ivory);
   text-align: center;
+}
+
+.detail-card:nth-child(2) {
+  background: var(--nude);
+}
+
+.detail-card:nth-child(3) {
+  background: var(--cream);
 }
 
 .detail-card + .detail-card {
@@ -354,15 +271,14 @@ h2 {
   left: 17px;
   color: var(--gold);
   font-family: "Cormorant Garamond", serif;
-  font-size: 1rem;
 }
 
 .detail-label {
   margin-bottom: 13px;
   color: var(--gold-dark);
-  font-size: 0.65rem;
+  font-size: .65rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: .16em;
 }
 
 .detail-card h3 {
@@ -372,19 +288,15 @@ h2 {
 
 .detail-card p:not(.detail-label) {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: .82rem;
 }
 
-.detail-card strong {
-  color: var(--ink);
-}
-
-/* ========================================
-   GALLERY
-======================================== */
+/* GALLERY */
 
 .gallery-section {
-  padding-top: 75px;
+  width: min(1100px, 88%);
+  margin: auto;
+  padding: 90px 0 100px;
 }
 
 .section-heading {
@@ -402,9 +314,9 @@ h2 {
 .gallery-item {
   min-width: 0;
   overflow: hidden;
+  padding: 9px;
   background: var(--cream);
   border: 1px solid var(--line);
-  padding: 9px;
 }
 
 .gallery-tall {
@@ -416,6 +328,7 @@ h2 {
   height: 100%;
   min-height: 220px;
   object-fit: cover;
+  background: var(--nude);
 }
 
 .gallery-tall img {
@@ -423,35 +336,29 @@ h2 {
 }
 
 .gallery-item figcaption {
-  padding: 10px 4px 3px;
+  padding: 10px 4px;
   color: var(--muted);
   font-family: "Cormorant Garamond", serif;
   font-size: 1.1rem;
   font-style: italic;
 }
 
-/* ========================================
-   COUNTDOWN
-======================================== */
+/* COUNTDOWN */
 
 .countdown-section {
   padding: 95px 6%;
-  background: var(--cream);
+  background: var(--nude);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   text-align: center;
 }
 
-.countdown-inner {
-  width: min(850px, 100%);
-  margin: 0 auto;
-}
-
 .countdown {
+  max-width: 850px;
+  margin: 38px auto 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
-  margin-top: 38px;
 }
 
 .countdown-unit {
@@ -471,60 +378,57 @@ h2 {
 
 .countdown-unit span {
   color: var(--muted);
-  font-size: 0.62rem;
+  font-size: .62rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: .14em;
 }
 
-/* ========================================
-   VENUE
-======================================== */
+/* VENUE */
 
 .venue-section {
   min-height: 430px;
+  padding: 90px 6%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  background: var(--ivory);
   text-align: center;
 }
 
-.venue-copy {
-  max-width: 650px;
-}
-
-.venue-copy h3 {
+.venue-section h3 {
   margin: 25px 0 13px;
   color: var(--gold-dark);
   font-size: 2rem;
 }
 
-.venue-copy > p:not(.eyebrow) {
+.venue-section > p:not(.eyebrow) {
+  max-width: 600px;
   margin-bottom: 25px;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: .9rem;
 }
 
-/* ========================================
-   GUEST ROLE CHECKER
-======================================== */
+/* GUEST ROLE CHECKER */
 
 .guest-section {
   max-width: 760px;
-  padding-top: 85px;
-  padding-bottom: 100px;
+  margin: auto;
+  padding: 85px 6% 100px;
   border-top: 1px solid var(--line);
+  text-align: center;
 }
 
 .guest-intro {
   max-width: 500px;
   margin: 0 auto 30px;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: .9rem;
 }
 
 .guest-form {
   width: min(470px, 100%);
-  margin: 0 auto;
+  margin: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -533,9 +437,9 @@ h2 {
 
 .guest-form label {
   color: var(--gold-dark);
-  font-size: 0.65rem;
+  font-size: .65rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: .15em;
 }
 
 .guest-form input {
@@ -546,14 +450,14 @@ h2 {
   outline: none;
   background: var(--ivory);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: .9rem;
 }
 
 .guest-form input:focus {
   border-color: var(--gold);
 }
 
-.guest-form .gold-button {
+.guest-form button {
   width: 100%;
 }
 
@@ -567,45 +471,39 @@ h2 {
   display: none;
 }
 
-.role-result .result-card {
+.result-card, .not-found {
   padding: 25px;
   border: 1px solid var(--line);
   background: var(--cream);
 }
 
-.role-result h3 {
+.result-card h3 {
   margin-bottom: 8px;
   color: var(--gold-dark);
   font-size: 2rem;
 }
 
-.role-result p {
+.result-card p {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: .88rem;
 }
 
-.role-result ul {
-  margin: 14px 0 0;
-  padding: 0;
+.result-card ul {
+  margin-top: 14px;
   list-style: none;
 }
 
-.role-result li {
+.result-card li {
   padding: 5px 0;
   color: var(--ink);
   font-weight: 600;
 }
 
-.role-result .not-found {
-  padding: 18px;
-  border: 1px solid var(--line);
+.not-found {
   color: var(--rose);
-  background: var(--cream);
 }
 
-/* ========================================
-   RSVP
-======================================== */
+/* RSVP */
 
 .rsvp-section {
   padding: 95px 6%;
@@ -613,20 +511,14 @@ h2 {
   text-align: center;
 }
 
-.rsvp-inner {
-  width: min(620px, 100%);
-  margin: 0 auto;
-}
-
-.rsvp-inner > p:not(.eyebrow) {
+.rsvp-section > p:not(.eyebrow) {
+  max-width: 620px;
   margin: 0 auto 28px;
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: .9rem;
 }
 
-/* ========================================
-   FOOTER
-======================================== */
+/* FOOTER */
 
 .site-footer {
   padding: 35px 20px;
@@ -640,18 +532,16 @@ h2 {
   font-family: "Cormorant Garamond", serif;
   font-size: 1.3rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: .12em;
 }
 
 .site-footer span {
   color: var(--muted);
-  font-size: 0.58rem;
-  letter-spacing: 0.13em;
+  font-size: .58rem;
+  letter-spacing: .13em;
 }
 
-/* ========================================
-   RESPONSIVE
-======================================== */
+/* RESPONSIVE */
 
 @media (max-width: 850px) {
   .site-header {
@@ -659,22 +549,17 @@ h2 {
   }
 
   .main-nav {
-    gap: 13px;
+    gap: 12px;
   }
 
   .main-nav a {
-    font-size: 0.62rem;
-  }
-
-  .section-wrap {
-    width: 90%;
-    padding: 75px 0;
+    font-size: .61rem;
   }
 }
 
 @media (max-width: 600px) {
   html {
-    scroll-padding-top: 115px;
+    scroll-padding-top: 120px;
   }
 
   .site-header {
@@ -686,29 +571,20 @@ h2 {
 
   .brand {
     font-size: 1.8rem;
-    line-height: 1;
   }
 
   .main-nav {
     width: 100%;
     justify-content: center;
-    gap: 8px 15px;
+    gap: 8px 13px;
   }
 
   .main-nav a {
-    font-size: 0.57rem;
-  }
-
-  .main-nav .nav-rsvp {
-    padding: 5px 10px;
+    font-size: .56rem;
   }
 
   .hero {
     min-height: 620px;
-  }
-
-  .hero-content {
-    padding: 70px 12px;
   }
 
   .hero h1 {
@@ -716,29 +592,7 @@ h2 {
   }
 
   .hero-subtitle {
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-  }
-
-  .hero-date {
-    gap: 10px;
-  }
-
-  .hero-date strong {
-    font-size: 2.8rem;
-  }
-
-  .hero-side-note {
-    display: none;
-  }
-
-  .section-wrap {
-    width: 88%;
-    padding: 65px 0;
-  }
-
-  h2 {
-    font-size: 3rem;
+    font-size: .62rem;
   }
 
   .details-grid {
@@ -770,10 +624,6 @@ h2 {
     max-height: 480px;
   }
 
-  .countdown-section {
-    padding: 70px 5%;
-  }
-
   .countdown {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
@@ -786,25 +636,10 @@ h2 {
   .venue-section {
     min-height: 380px;
   }
-
-  .rsvp-section {
-    padding: 70px 7%;
-  }
 }
-
-/* ========================================
-   ACCESSIBILITY
-======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-  }
 }
-```
