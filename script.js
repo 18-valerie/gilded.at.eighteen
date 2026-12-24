@@ -1,4 +1,4 @@
-}
+```javascript
 // ========================================
 // GUEST ROLE ASSIGNMENTS
 // ========================================
@@ -20,9 +20,9 @@ const guests = {
   "cedric paolo pamplona": ["18 Roses"],
   "prince allaine omila": ["18 Roses", "18 Shots"],
   "khenjie niño ngojo": ["18 Roses"],
-  "eduardo d. bergavera, sr.": ["18 Roses"],
+  "eduardo bergavera, sr.": ["18 Roses"],
   "jay aldrin cainglet": ["18 Roses"],
-  "eduardo d. bergavera, jr.": ["18 Roses"],
+  "eduardo bergavera, jr.": ["18 Roses"],
 
   // 18 CANDLES
   "frances marvie padayao": ["18 Candles", "18 Shots"],
@@ -78,6 +78,20 @@ const guests = {
 
 
 // ========================================
+// NAME NORMALIZATION
+// Ignores uppercase, lowercase, and extra spaces
+// ========================================
+
+function normalizeName(name) {
+  return name
+    .normalize("NFKC")
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+
+// ========================================
 // GUEST NAME SEARCH
 // ========================================
 
@@ -85,58 +99,72 @@ const roleForm = document.getElementById("roleForm");
 const guestNameInput = document.getElementById("guestName");
 const roleResult = document.getElementById("roleResult");
 
-function normalizeName(name) {
-  return name
-    .trim()
-    .toLocaleLowerCase()
-    .replace(/\s+/g, " ");
+if (roleForm && guestNameInput && roleResult) {
+  roleForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const enteredName = normalizeName(guestNameInput.value);
+
+    roleResult.innerHTML = "";
+
+    if (!enteredName) {
+      showMessage(
+        "Enter Your Name",
+        "Please enter your full name to check your assigned role."
+      );
+      return;
+    }
+
+    const assignedRoles = guests[enteredName];
+
+    if (!assignedRoles) {
+      showMessage(
+        "Name Not Found",
+        "We couldn't find your name on the guest list. Please check your spelling and try again."
+      );
+      return;
+    }
+
+    const resultCard = document.createElement("div");
+    resultCard.className = "result-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = `Welcome, ${guestNameInput.value.trim()}!`;
+
+    const message = document.createElement("p");
+    message.className = "result-message";
+    message.textContent = "You have been assigned to:";
+
+    resultCard.appendChild(heading);
+    resultCard.appendChild(message);
+
+    assignedRoles.forEach(function(role) {
+      const roleLabel = document.createElement("span");
+      roleLabel.className = "result-role";
+      roleLabel.textContent = role;
+      resultCard.appendChild(roleLabel);
+    });
+
+    roleResult.appendChild(resultCard);
+  });
 }
 
-roleForm.addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  const enteredName = normalizeName(guestNameInput.value);
-  const assignedRoles = guests[enteredName];
-
-  roleResult.innerHTML = "";
-
-  if (!assignedRoles) {
-    roleResult.innerHTML = `
-      <div class="result-card">
-        <h3>Name Not Found</h3>
-        <p class="result-message">
-          We couldn't find that name. Please check your spelling
-          and try again.
-        </p>
-      </div>
-    `;
-    return;
-  }
-
-  const displayName = guestNameInput.value.trim();
-
-  const resultCard = document.createElement("div");
-  resultCard.className = "result-card";
+function showMessage(title, messageText) {
+  const card = document.createElement("div");
+  card.className = "result-card";
 
   const heading = document.createElement("h3");
-  heading.textContent = `Welcome, ${displayName}!`;
+  heading.textContent = title;
 
   const message = document.createElement("p");
   message.className = "result-message";
-  message.textContent = "You have been assigned to:";
+  message.textContent = messageText;
 
-  resultCard.appendChild(heading);
-  resultCard.appendChild(message);
+  card.appendChild(heading);
+  card.appendChild(message);
 
-  assignedRoles.forEach(function(role) {
-    const roleLabel = document.createElement("span");
-    roleLabel.className = "result-role";
-    roleLabel.textContent = role;
-    resultCard.appendChild(roleLabel);
-  });
-
-  roleResult.appendChild(resultCard);
-});
+  roleResult.appendChild(card);
+}
 
 
 // ========================================
@@ -178,18 +206,121 @@ function updateCountdown() {
     (difference / 1000) % 60
   );
 
-  document.getElementById("days").textContent =
-    String(days).padStart(2, "0");
+  const elements = {
+    days: days,
+    hours: hours,
+    minutes: minutes,
+    seconds: seconds
+  };
 
-  document.getElementById("hours").textContent =
-    String(hours).padStart(2, "0");
+  Object.entries(elements).forEach(function([id, value]) {
+    const element = document.getElementById(id);
 
-  document.getElementById("minutes").textContent =
-    String(minutes).padStart(2, "0");
-
-  document.getElementById("seconds").textContent =
-    String(seconds).padStart(2, "0");
+    if (element) {
+      element.textContent = String(value).padStart(2, "0");
+    }
+  });
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+
+// ========================================
+// CUSTOM HERO BACKGROUND IMAGE
+// ========================================
+
+const backgroundUpload = document.getElementById("backgroundUpload");
+const removeBackground = document.getElementById("removeBackground");
+const hero = document.querySelector(".hero");
+
+let currentBackgroundURL = null;
+
+if (backgroundUpload && hero) {
+  backgroundUpload.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please choose a valid image.");
+      this.value = "";
+      return;
+    }
+
+    if (currentBackgroundURL) {
+      URL.revokeObjectURL(currentBackgroundURL);
+    }
+
+    currentBackgroundURL = URL.createObjectURL(file);
+
+    hero.style.backgroundImage =
+      `linear-gradient(rgba(255,252,246,0.35), rgba(255,252,246,0.35)), url("${currentBackgroundURL}")`;
+
+    hero.style.backgroundSize = "cover";
+    hero.style.backgroundPosition = "center";
+    hero.style.backgroundRepeat = "no-repeat";
+
+    if (removeBackground) {
+      removeBackground.hidden = false;
+    }
+  });
+}
+
+if (removeBackground && hero) {
+  removeBackground.addEventListener("click", function() {
+    hero.style.removeProperty("background-image");
+    hero.style.removeProperty("background-size");
+    hero.style.removeProperty("background-position");
+    hero.style.removeProperty("background-repeat");
+
+    if (currentBackgroundURL) {
+      URL.revokeObjectURL(currentBackgroundURL);
+      currentBackgroundURL = null;
+    }
+
+    if (backgroundUpload) {
+      backgroundUpload.value = "";
+    }
+
+    removeBackground.hidden = true;
+  });
+}
+
+
+// ========================================
+// PHOTO GALLERY PREVIEW
+// ========================================
+
+const photoUpload = document.getElementById("photoUpload");
+const photoPreview = document.getElementById("photoPreview");
+
+if (photoUpload && photoPreview) {
+  const galleryURLs = [];
+
+  photoUpload.addEventListener("change", function() {
+    galleryURLs.forEach(function(url) {
+      URL.revokeObjectURL(url);
+    });
+
+    galleryURLs.length = 0;
+    photoPreview.innerHTML = "";
+
+    Array.from(this.files).forEach(function(file) {
+      if (!file.type.startsWith("image/")) return;
+
+      const imageURL = URL.createObjectURL(file);
+      galleryURLs.push(imageURL);
+
+      const image = document.createElement("img");
+
+      image.src = imageURL;
+      image.alt = "Uploaded celebration photo";
+      image.style.maxWidth = "100%";
+      image.style.height = "auto";
+
+      photoPreview.appendChild(image);
+    });
+  });
+}
+```
