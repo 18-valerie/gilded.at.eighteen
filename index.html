@@ -1,274 +1,197 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFCF6">
-
-  <title>Valerie: Gilded at 18</title>
+  <title>Valerie | Gilded at 18</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./style.css">
-
-  <script src="./script.js" defer></script>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <header class="site-header">
-    <nav class="navbar">
-      <a href="#home" class="logo">V<span>.</span></a>
-
-      <div class="nav-links">
-        <a href="#details">Details</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#countdown-section">Countdown</a>
-        <a href="#venue">Venue</a>
-        <a href="#guest-search">Guest List</a>
-        <a href="#rsvp">RSVP</a>
-      </div>
+  <header class="navbar">
+    <a href="#" class="logo">V<span>.</span></a>
+    <nav>
+      <a href="#details">The Celebration</a>
+      <a href="#photos">Gallery</a>
+      <a href="#countdown-section">Countdown</a>
+      <a href="#venue">Venue</a>
+      <a href="#guest-search">Guest Roles</a>
+      <a href="#rsvp">RSVP</a>
     </nav>
   </header>
 
   <main>
-
     <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-overlay"></div>
-
-      <div class="hero-content">
-        <p class="eyebrow">A SPECIAL DAY • A GOLDEN CELEBRATION</p>
-
+    <section class="hero">
+      <div class="hero-frame">
+        <p class="hero-kicker">AN EVENING OF GOLDEN MOMENTS</p>
+        <p class="hero-pretitle">You're warmly invited to celebrate</p>
         <h1>Valerie's<br><span>Gilded at 18</span></h1>
-
-        <div class="hero-ornament">❧</div>
-
-        <p class="hero-date">JANUARY 16, 2027</p>
-        <p class="hero-time">6:00 IN THE EVENING</p>
-
-        <a href="#details" class="btn btn-primary">
-          Discover the Celebration
-        </a>
+        <div class="hero-ornament">✦ ───── ✦ ───── ✦</div>
+        <p class="hero-note">A GOLDEN CELEBRATION</p>
+        <p class="hero-date">JANUARY 16, 2027 <span>•</span> 6:00 PM</p>
+        <a href="#details" class="gold-button">EXPLORE THE INVITATION</a>
       </div>
     </section>
 
     <!-- INTRODUCTION -->
-    <section class="intro section-padding">
-      <p class="eyebrow">WITH LOVE AND GRATITUDE</p>
-
-      <h2>One beautiful chapter.<br><em>Countless memories ahead.</em></h2>
-
-      <p>
-        Eighteen years of life, love, and little moments worth celebrating.
-        It would mean so much to have you with me on this special day.
+    <section class="section introduction" id="details">
+      <p class="section-label">A SPECIAL MILESTONE</p>
+      <h2>Eighteen & Everlasting</h2>
+      <div class="ornament">✦</div>
+      <p class="section-description">
+        Eighteen years of growing, dreaming, and collecting memories.
+        I'd love to celebrate this new chapter with the people who have
+        made the journey meaningful.
       </p>
 
-      <div class="ornament-divider">❧</div>
-    </section>
-
-    <!-- EVENT DETAILS -->
-    <section class="details section-padding" id="details">
-      <div class="section-heading">
-        <p class="eyebrow">SAVE THE DATE</p>
-        <h2>The Celebration</h2>
-        <p>A few details to help you prepare.</p>
-      </div>
-
       <div class="details-grid">
-
         <article class="detail-card">
           <span class="detail-number">01</span>
-          <h3>Date</h3>
-          <p>Saturday</p>
-          <strong>January 16, 2027</strong>
+          <p class="detail-label">THE DATE</p>
+          <h3>January 16</h3>
+          <p>Saturday · 2027</p>
         </article>
 
         <article class="detail-card">
           <span class="detail-number">02</span>
-          <h3>Time</h3>
-          <p>Guests are invited at</p>
-          <strong>6:00 PM</strong>
+          <p class="detail-label">THE TIME</p>
+          <h3>6:00 PM</h3>
+          <p>Philippine Time</p>
         </article>
 
-        <article class="detail-card">
+        <article class="detail-card dress-code">
           <span class="detail-number">03</span>
-          <h3>Attire</h3>
-          <p>Formal Attire</p>
-          <strong>Ladies — Gray</strong>
-          <strong>Gentlemen — Black</strong>
+          <p class="detail-label">THE DRESS CODE</p>
+          <h3>Formal Attire</h3>
+          <p><strong>Ladies:</strong> Gray</p>
+          <p><strong>Gentlemen:</strong> Black</p>
         </article>
-
       </div>
     </section>
 
     <!-- GALLERY -->
-    <section class="gallery-section section-padding" id="gallery">
-      <div class="section-heading">
-        <p class="eyebrow">A LITTLE GLIMPSE</p>
-        <h2>Moments of Valerie</h2>
-        <p>Some memories, some smiles, and a little celebration.</p>
-      </div>
+    <section class="section gallery-section" id="photos">
+      <p class="section-label">FRAGMENTS OF HER STORY</p>
+      <h2>Through the Years</h2>
+      <div class="ornament">✦</div>
+      <p class="section-description">
+        A few memories, a little nostalgia, and everything worth keeping.
+      </p>
 
-      <div class="gallery-grid">
-        <div class="gallery-item">
-          <img src="./images/photo-1.jpg" alt="Valerie photograph 1">
-        </div>
-
-        <div class="gallery-item">
-          <img src="./images/photo-2.jpg" alt="Valerie photograph 2">
-        </div>
-
-        <div class="gallery-item">
-          <img src="./images/photo-3.jpg" alt="Valerie photograph 3">
-        </div>
+      <div class="photo-gallery">
+        <img src="./images/photo-1.jpg" alt="Valerie memory one">
+        <img src="./images/photo-2.jpg" alt="Valerie memory two">
+        <img src="./images/photo-3.jpg" alt="Valerie memory three">
       </div>
     </section>
 
     <!-- COUNTDOWN -->
-    <section class="countdown-section section-padding" id="countdown-section">
-      <p class="eyebrow">THE DAY IS APPROACHING</p>
+    <section class="section countdown-section" id="countdown-section">
+      <p class="section-label">UNTIL THE BIG DAY</p>
+      <h2>The Wait Is Almost Over</h2>
+      <div class="ornament">✦</div>
 
-      <h2>Counting Down</h2>
-
-      <div class="countdown-grid">
-
+      <div class="countdown-grid" id="countdown">
         <div class="countdown-item">
-          <span id="days">00</span>
-          <p>Days</p>
+          <strong id="days">00</strong>
+          <span>DAYS</span>
         </div>
-
         <div class="countdown-item">
-          <span id="hours">00</span>
-          <p>Hours</p>
+          <strong id="hours">00</strong>
+          <span>HOURS</span>
         </div>
-
         <div class="countdown-item">
-          <span id="minutes">00</span>
-          <p>Minutes</p>
+          <strong id="minutes">00</strong>
+          <span>MINUTES</span>
         </div>
-
         <div class="countdown-item">
-          <span id="seconds">00</span>
-          <p>Seconds</p>
+          <strong id="seconds">00</strong>
+          <span>SECONDS</span>
         </div>
-
       </div>
     </section>
 
     <!-- VENUE -->
-    <section class="venue-section section-padding" id="venue">
-      <div class="section-heading">
-        <p class="eyebrow">WHERE WE'LL MEET</p>
-        <h2>The Venue</h2>
-      </div>
+    <section class="section venue-section" id="venue">
+      <p class="section-label">THE PLACE</p>
+      <h2>Where We Gather</h2>
+      <div class="ornament">✦</div>
 
       <div class="venue-content">
-        <div class="venue-image">
-          <img
-            src="./images/background.jpg"
-            alt="Celebration venue"
-          >
-        </div>
-
-        <div class="venue-info">
-          <p class="eyebrow">OUR PLACE FOR THE EVENING</p>
-
-          <h3>Sandara's Terrace<br>Events Place Rental</h3>
-
-          <p>
-            Looking forward to celebrating this milestone with you.
-          </p>
-
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Sandara%27s%20Terrace%20Events%20Place%20Rental"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            View Location
-          </a>
-        </div>
+        <p class="venue-eyebrow">THE CELEBRATION WILL BE HELD AT</p>
+        <h3>Sandara's Terrace<br>Events Place Rental</h3>
+        <p class="section-description">
+          Looking forward to sharing this evening with you.
+        </p>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Sandara%27s%20Terrace%20Events%20Place%20Rental"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="gold-button"
+        >VIEW LOCATION</a>
       </div>
     </section>
 
     <!-- GUEST ROLE CHECKER -->
-    <section class="guest-section section-padding" id="guest-search">
-      <div class="section-heading">
-        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
-        <h2>Find Your Role</h2>
+    <section class="section guest-section" id="guest-search">
+      <p class="section-label">A PLACE RESERVED FOR YOU</p>
+      <h2>Find Your Role</h2>
+      <div class="ornament">✦</div>
+      <p class="section-description">
+        Enter your full name to see your special part in the celebration.
+      </p>
 
-        <p>
-          Part of the celebration? Enter your full name to see your assigned role.
-        </p>
-      </div>
+      <form class="guest-form" id="roleForm">
+        <label for="guestName">YOUR FULL NAME</label>
+        <input
+          type="text"
+          id="guestName"
+          name="guestName"
+          placeholder="Type your full name here (no middle initial)"
+          autocomplete="name"
+          required
+        >
+        <button type="submit" class="gold-button">CHECK MY ROLE</button>
+      </form>
 
-      <div class="guest-checker">
-
-        <form id="roleForm">
-          <label for="guestName">Your full name</label>
-
-          <input
-            type="text"
-            id="guestName"
-            name="guestName"
-            placeholder="Enter your full name"
-            autocomplete="name"
-            required
-          >
-
-          <button type="submit" class="btn btn-primary">
-            Check My Role
-          </button>
-        </form>
-
-        <div
-          id="roleResult"
-          class="role-result"
-          aria-live="polite"
-        ></div>
-
-      </div>
+      <div class="role-result" id="roleResult" aria-live="polite"></div>
     </section>
 
     <!-- RSVP -->
-    <section class="rsvp-section section-padding" id="rsvp">
-      <p class="eyebrow">KINDLY RESPOND</p>
-
-      <h2>Will You Join Us?</h2>
-
-      <p>
-        Your presence would make this celebration even more meaningful.
+    <section class="section rsvp-section" id="rsvp">
+      <p class="section-label">KINDLY RESPOND</p>
+      <h2>Save Your Place</h2>
+      <div class="ornament">✦</div>
+      <p class="section-description">
+        Your presence would make this milestone even more special.
+        Kindly confirm your attendance.
       </p>
 
       <a
         href="https://docs.google.com/forms/d/e/1FAIpQLSdXuJvK-xT2EVMdQuvE9BmpOmVt2cB0CozvXGaFIQFNWeCqhw/viewform?usp=publish-editor"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-primary"
-      >
-        Confirm Your Attendance
-      </a>
+        class="gold-button"
+      >CONFIRM ATTENDANCE</a>
     </section>
-
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="ornament-divider">❧</div>
-
-    <h2>With love, Valerie.</h2>
-
-    <p>A Golden Celebration · January 16, 2027</p>
-
-    <p class="footer-small">
-      Made with love for a once-in-a-lifetime milestone.
-    </p>
+  <footer class="footer">
+    <div class="footer-ornament">✦</div>
+    <p>WITH LOVE, FOR VALERIE</p>
+    <span>JANUARY 16, 2027 · GILDED AT 18</span>
   </footer>
 
+  <script src="./script.js"></script>
 </body>
 </html>
+```
