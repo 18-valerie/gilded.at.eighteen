@@ -1,3 +1,4 @@
+
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -13,59 +14,76 @@
 
   <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
 
-  <header class="navbar">
-    <a href="#" class="logo">V<span>.</span></a>
-    <nav>
-      <a href="#details">The Celebration</a>
+  <header class="site-header">
+    <a class="brand" href="#home">V<span>.</span></a>
+
+    <nav class="main-nav">
+      <a href="#details">The Details</a>
       <a href="#photos">Gallery</a>
       <a href="#countdown-section">Countdown</a>
       <a href="#venue">Venue</a>
       <a href="#guest-search">Guest Roles</a>
-      <a href="#rsvp">RSVP</a>
+      <a href="#rsvp" class="nav-rsvp">RSVP</a>
     </nav>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-frame">
-        <p class="hero-kicker">AN EVENING OF GOLDEN MOMENTS</p>
-        <p class="hero-pretitle">You're warmly invited to celebrate</p>
-        <h1>Valerie's<br><span>Gilded at 18</span></h1>
-        <div class="hero-ornament">✦ ───── ✦ ───── ✦</div>
-        <p class="hero-note">A GOLDEN CELEBRATION</p>
-        <p class="hero-date">JANUARY 16, 2027 <span>•</span> 6:00 PM</p>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">YOU ARE CORDIALLY INVITED TO</p>
+
+        <div class="hero-ornament">
+          <span></span>
+          <em>❧</em>
+          <span></span>
+        </div>
+
+        <h1>Valerie's<br><i>Gilded at 18</i></h1>
+
+        <p class="hero-subtitle">A GOLDEN CELEBRATION</p>
+
+        <div class="hero-date">
+          <span>JANUARY</span>
+          <strong>16</strong>
+          <span>2027</span>
+        </div>
+
+        <p class="hero-time">6:00 IN THE EVENING</p>
+
         <a href="#details" class="gold-button">EXPLORE THE INVITATION</a>
       </div>
+
+      <div class="hero-side-note">A NIGHT TO REMEMBER · 2027</div>
     </section>
 
-    <!-- INTRODUCTION -->
-    <section class="section introduction" id="details">
-      <p class="section-label">A SPECIAL MILESTONE</p>
-      <h2>Eighteen & Everlasting</h2>
-      <div class="ornament">✦</div>
-      <p class="section-description">
-        Eighteen years of growing, dreaming, and collecting memories.
-        I'd love to celebrate this new chapter with the people who have
-        made the journey meaningful.
+    <section class="intro-section section-wrap" id="details">
+      <p class="eyebrow">A MOMENT WORTH CELEBRATING</p>
+      <h2>With love, <i>Valerie</i></h2>
+      <div class="ornament">❧</div>
+
+      <p class="intro-copy">
+        Eighteen years of becoming, growing, and collecting moments.
+        It would mean so much to have you with me as I celebrate this
+        beautiful new chapter.
       </p>
 
       <div class="details-grid">
         <article class="detail-card">
           <span class="detail-number">01</span>
           <p class="detail-label">THE DATE</p>
-          <h3>January 16</h3>
-          <p>Saturday · 2027</p>
+          <h3>January 16, 2027</h3>
+          <p>Saturday</p>
         </article>
 
         <article class="detail-card">
           <span class="detail-number">02</span>
           <p class="detail-label">THE TIME</p>
           <h3>6:00 PM</h3>
-          <p>Philippine Time</p>
+          <p>Please arrive on time.</p>
         </article>
 
         <article class="detail-card dress-code">
@@ -78,76 +96,84 @@
       </div>
     </section>
 
-    <!-- GALLERY -->
-    <section class="section gallery-section" id="photos">
-      <p class="section-label">FRAGMENTS OF HER STORY</p>
-      <h2>Through the Years</h2>
-      <div class="ornament">✦</div>
-      <p class="section-description">
-        A few memories, a little nostalgia, and everything worth keeping.
-      </p>
+    <section class="gallery-section section-wrap" id="photos">
+      <div class="section-heading">
+        <p class="eyebrow">A FEW FAVORITE MOMENTS</p>
+        <h2>The <i>Gallery</i></h2>
+        <div class="ornament">❧</div>
+      </div>
 
-      <div class="photo-gallery">
-        <img src="./images/photo-1.jpg" alt="Valerie memory one">
-        <img src="./images/photo-2.jpg" alt="Valerie memory two">
-        <img src="./images/photo-3.jpg" alt="Valerie memory three">
+      <div class="gallery-grid">
+        <figure class="gallery-item gallery-tall">
+          <img src="./images/photo-1.jpg" alt="Valerie portrait one">
+          <figcaption>01 — A little moment</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="./images/photo-2.jpg" alt="Valerie portrait two">
+          <figcaption>02 — Growing gracefully</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="./images/photo-3.jpg" alt="Valerie portrait three">
+          <figcaption>03 — The beginning</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- COUNTDOWN -->
-    <section class="section countdown-section" id="countdown-section">
-      <p class="section-label">UNTIL THE BIG DAY</p>
-      <h2>The Wait Is Almost Over</h2>
-      <div class="ornament">✦</div>
+    <section class="countdown-section" id="countdown-section">
+      <div class="countdown-inner">
+        <p class="eyebrow">UNTIL WE CELEBRATE</p>
+        <h2>The evening <i>awaits</i></h2>
+        <div class="ornament">❧</div>
 
-      <div class="countdown-grid" id="countdown">
-        <div class="countdown-item">
-          <strong id="days">00</strong>
-          <span>DAYS</span>
-        </div>
-        <div class="countdown-item">
-          <strong id="hours">00</strong>
-          <span>HOURS</span>
-        </div>
-        <div class="countdown-item">
-          <strong id="minutes">00</strong>
-          <span>MINUTES</span>
-        </div>
-        <div class="countdown-item">
-          <strong id="seconds">00</strong>
-          <span>SECONDS</span>
+        <div class="countdown" aria-label="Countdown to the celebration">
+          <div class="countdown-unit">
+            <strong id="days">00</strong>
+            <span>DAYS</span>
+          </div>
+          <div class="countdown-unit">
+            <strong id="hours">00</strong>
+            <span>HOURS</span>
+          </div>
+          <div class="countdown-unit">
+            <strong id="minutes">00</strong>
+            <span>MINUTES</span>
+          </div>
+          <div class="countdown-unit">
+            <strong id="seconds">00</strong>
+            <span>SECONDS</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- VENUE -->
-    <section class="section venue-section" id="venue">
-      <p class="section-label">THE PLACE</p>
-      <h2>Where We Gather</h2>
-      <div class="ornament">✦</div>
+    <section class="venue-section section-wrap" id="venue">
+      <div class="venue-copy">
+        <p class="eyebrow">WHERE THE NIGHT UNFOLDS</p>
+        <h2>Meet me <i>there.</i></h2>
+        <div class="ornament">❧</div>
 
-      <div class="venue-content">
-        <p class="venue-eyebrow">THE CELEBRATION WILL BE HELD AT</p>
-        <h3>Sandara's Terrace<br>Events Place Rental</h3>
-        <p class="section-description">
-          Looking forward to sharing this evening with you.
-        </p>
+        <h3>Sandara's Terrace Events Place Rental</h3>
+        <p>Join us for an evening of celebration, laughter, and lovely memories.</p>
+
         <a
+          class="gold-button"
           href="https://www.google.com/maps/search/?api=1&query=Sandara%27s%20Terrace%20Events%20Place%20Rental"
           target="_blank"
-          rel="noopener noreferrer"
-          class="gold-button"
-        >VIEW LOCATION</a>
+          rel="noopener noreferrer">
+          VIEW LOCATION
+        </a>
       </div>
     </section>
 
-    <!-- GUEST ROLE CHECKER -->
-    <section class="section guest-section" id="guest-search">
-      <p class="section-label">A PLACE RESERVED FOR YOU</p>
-      <h2>Find Your Role</h2>
-      <div class="ornament">✦</div>
-      <p class="section-description">
-        Enter your full name to see your special part in the celebration.
+    <section class="guest-section section-wrap" id="guest-search">
+      <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+      <h2>Find your <i>role.</i></h2>
+      <div class="ornament">❧</div>
+
+      <p class="guest-intro">
+        Enter your full name below to see your assigned part in the celebration.
       </p>
 
       <form class="guest-form" id="roleForm">
@@ -156,39 +182,41 @@
           type="text"
           id="guestName"
           name="guestName"
-          placeholder="Type your full name here (no middle initial)"
+          placeholder="Type your full name here"
           autocomplete="name"
-          required
-        >
+          required>
         <button type="submit" class="gold-button">CHECK MY ROLE</button>
       </form>
 
       <div class="role-result" id="roleResult" aria-live="polite"></div>
     </section>
 
-    <!-- RSVP -->
-    <section class="section rsvp-section" id="rsvp">
-      <p class="section-label">KINDLY RESPOND</p>
-      <h2>Save Your Place</h2>
-      <div class="ornament">✦</div>
-      <p class="section-description">
-        Your presence would make this milestone even more special.
-        Kindly confirm your attendance.
-      </p>
+    <section class="rsvp-section" id="rsvp">
+      <div class="rsvp-inner">
+        <p class="eyebrow">KINDLY RESPOND</p>
+        <h2>Will you <i>join us?</i></h2>
+        <div class="ornament">❧</div>
 
-      <a
-        href="https://docs.google.com/forms/d/e/1FAIpQLSdXuJvK-xT2EVMdQuvE9BmpOmVt2cB0CozvXGaFIQFNWeCqhw/viewform?usp=publish-editor"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="gold-button"
-      >CONFIRM ATTENDANCE</a>
+        <p>
+          Your presence would make this celebration even more special.
+          Kindly confirm your attendance through the RSVP form.
+        </p>
+
+        <a
+          class="gold-button"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdXuJvK-xT2EVMdQuvE9BmpOmVt2cB0CozvXGaFIQFNWeCqhw/viewform?usp=publish-editor"
+          target="_blank"
+          rel="noopener noreferrer">
+          RESPOND TO THE INVITATION
+        </a>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-ornament">✦</div>
-    <p>WITH LOVE, FOR VALERIE</p>
-    <span>JANUARY 16, 2027 · GILDED AT 18</span>
+  <footer class="site-footer">
+    <div class="footer-ornament">❧</div>
+    <p>VALERIE'S GILDED AT 18</p>
+    <span>A GOLDEN CELEBRATION · JANUARY 16, 2027</span>
   </footer>
 
   <script src="./script.js"></script>
