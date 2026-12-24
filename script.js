@@ -84,7 +84,7 @@ const guests = {
   "wayne antoinete bawi-in": ["18 Treasures"],
   "theia imari cagape": ["18 Treasures"],
   "sharifah cate mahinay": ["18 Treasures"],
-  "princess valerie luz paica": ["18 Treasures"],
+  "princess luz valerie paica": ["18 Treasures"],
   "rovie mae cabutaje": ["18 Treasures"],
   "princess cindy elivera": ["18 Treasures"],
   "fhyra keath asuncion": ["18 Treasures"],
