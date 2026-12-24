@@ -1,5 +1,39 @@
 
 // ========================================
+// PREVENT UNWANTED MOBILE SCROLL RESTORATION
+// ========================================
+
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+(function resetFreshPagePosition() {
+  // Preserve intentional navigation to a section through a URL hash.
+  if (window.location.hash) return;
+
+  function goToTop() {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant"
+    });
+  }
+
+  goToTop();
+
+  document.addEventListener("DOMContentLoaded", goToTop, {
+    once: true
+  });
+
+  window.addEventListener("pageshow", function () {
+    if (!window.location.hash) {
+      goToTop();
+    }
+  });
+})();
+
+
+// ========================================
 // GUEST ROLE ASSIGNMENTS
 // ========================================
 
@@ -78,8 +112,12 @@ const guests = {
 
 
 // ========================================
-// NAME NORMALIZATION
+// GUEST NAME SEARCH
 // ========================================
+
+const roleForm = document.getElementById("roleForm");
+const guestNameInput = document.getElementById("guestName");
+const roleResult = document.getElementById("roleResult");
 
 function normalizeName(name) {
   return name
@@ -89,148 +127,129 @@ function normalizeName(name) {
     .replace(/\s+/g, " ");
 }
 
+if (roleForm && guestNameInput && roleResult) {
+  roleForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-// ========================================
-// GUEST ROLE CHECKER
-// ========================================
+    const enteredName = normalizeName(guestNameInput.value);
+    const assignedRoles = guests[enteredName];
 
-document.addEventListener("DOMContentLoaded", function () {
-  const roleForm = document.getElementById("roleForm");
-  const guestNameInput = document.getElementById("guestName");
-  const roleResult = document.getElementById("roleResult");
+    roleResult.innerHTML = "";
 
-  if (roleForm && guestNameInput && roleResult) {
-    roleForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      const enteredName = normalizeName(guestNameInput.value);
-
-      roleResult.replaceChildren();
-
-      if (!enteredName) {
-        showRoleError("Please enter your full name.");
-        return;
-      }
-
-      const assignedRoles = guests[enteredName];
-
-      if (!assignedRoles) {
-        showRoleError(
-          "We couldn't find your name. Please check the spelling and try again."
-        );
-        return;
-      }
-
-      const card = document.createElement("div");
-      card.className = "result-card";
-
-      const heading = document.createElement("h3");
-      heading.textContent = "Your Special Role";
-
-      const message = document.createElement("p");
-      message.className = "result-message";
-      message.textContent = "We're happy to have you as part of this celebration.";
-
-      card.appendChild(heading);
-
-      assignedRoles.forEach(function (role) {
-        const roleLabel = document.createElement("span");
-        roleLabel.className = "result-role";
-        roleLabel.textContent = role;
-        card.appendChild(roleLabel);
-      });
-
-      card.appendChild(message);
-      roleResult.appendChild(card);
-    });
-  }
-
-  function showRoleError(message) {
-    const error = document.createElement("div");
-    error.className = "result-error";
-    error.textContent = message;
-    roleResult.appendChild(error);
-  }
-
-
-  // ========================================
-  // COUNTDOWN — JANUARY 16, 2027
-  // PHILIPPINE TIME (UTC+8)
-  // ========================================
-
-  const eventDate = new Date("2027-01-16T18:00:00+08:00").getTime();
-
-  const daysEl = document.getElementById("days");
-  const hoursEl = document.getElementById("hours");
-  const minutesEl = document.getElementById("minutes");
-  const secondsEl = document.getElementById("seconds");
-  const countdownMessage = document.getElementById("countdown-message");
-
-  if (
-    !daysEl ||
-    !hoursEl ||
-    !minutesEl ||
-    !secondsEl
-  ) {
-    return;
-  }
-
-  let countdownInterval = null;
-
-  function updateCountdown() {
-    const now = Date.now();
-    const distance = eventDate - now;
-
-    if (distance <= 0) {
-      daysEl.textContent = "00";
-      hoursEl.textContent = "00";
-      minutesEl.textContent = "00";
-      secondsEl.textContent = "00";
-
-      if (countdownMessage) {
-        countdownMessage.textContent =
-          "The celebration has begun. Enjoy the evening!";
-      }
-
-      if (countdownInterval !== null) {
-        clearInterval(countdownInterval);
-      }
-
+    if (!enteredName) {
+      roleResult.innerHTML = `
+        <div class="result-card">
+          <h3>Please Enter Your Name</h3>
+          <p class="result-message">
+            Enter your full name to check your assigned role.
+          </p>
+        </div>
+      `;
       return;
     }
 
-    const days = Math.floor(
-      distance / (1000 * 60 * 60 * 24)
-    );
-
-    const hours = Math.floor(
-      (distance % (1000 * 60 * 60 * 24)) /
-      (1000 * 60 * 60)
-    );
-
-    const minutes = Math.floor(
-      (distance % (1000 * 60 * 60)) /
-      (1000 * 60)
-    );
-
-    const seconds = Math.floor(
-      (distance % (1000 * 60)) / 1000
-    );
-
-    daysEl.textContent = String(days).padStart(2, "0");
-    hoursEl.textContent = String(hours).padStart(2, "0");
-    minutesEl.textContent = String(minutes).padStart(2, "0");
-    secondsEl.textContent = String(seconds).padStart(2, "0");
-
-    if (countdownMessage) {
-      countdownMessage.textContent =
-        "A beautiful evening is on its way.";
+    if (!assignedRoles) {
+      roleResult.innerHTML = `
+        <div class="result-card">
+          <h3>Name Not Found</h3>
+          <p class="result-message">
+            We couldn't find that name. Please check your spelling and try again.
+          </p>
+        </div>
+      `;
+      return;
     }
+
+    const displayName = guestNameInput.value.trim();
+
+    const resultCard = document.createElement("div");
+    resultCard.className = "result-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = `Welcome, ${displayName}!`;
+
+    const message = document.createElement("p");
+    message.className = "result-message";
+    message.textContent = "Here are your assigned roles:";
+
+    resultCard.appendChild(heading);
+    resultCard.appendChild(message);
+
+    assignedRoles.forEach(function (role) {
+      const roleLabel = document.createElement("span");
+      roleLabel.className = "result-role";
+      roleLabel.textContent = role;
+
+      resultCard.appendChild(roleLabel);
+    });
+
+    roleResult.appendChild(resultCard);
+  });
+}
+
+
+// ========================================
+// LIVE COUNTDOWN
+// JANUARY 16, 2027 · 6:00 PM PHILIPPINE TIME
+// ========================================
+
+function updateCountdown() {
+  const eventDate = new Date(
+    "2027-01-16T18:00:00+08:00"
+  ).getTime();
+
+  const now = Date.now();
+  const difference = eventDate - now;
+
+  const countdown = document.getElementById("countdown");
+
+  if (!countdown) return;
+
+  if (difference <= 0) {
+    countdown.innerHTML =
+      '<p class="countdown-caption">The celebration has begun!</p>';
+
+    return;
   }
 
-  // Show the correct numbers immediately.
-  updateCountdown();
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
 
-  // Refresh every second.
-  countdownInterval = setInterval(updateCountdown, 1000);
-});
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  const daysElement = document.getElementById("days");
+  const hoursElement = document.getElementById("hours");
+  const minutesElement = document.getElementById("minutes");
+  const secondsElement = document.getElementById("seconds");
+
+  if (daysElement) {
+    daysElement.textContent = String(days).padStart(2, "0");
+  }
+
+  if (hoursElement) {
+    hoursElement.textContent = String(hours).padStart(2, "0");
+  }
+
+  if (minutesElement) {
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+  }
+
+  if (secondsElement) {
+    secondsElement.textContent = String(seconds).padStart(2, "0");
+  }
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
