@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valerie — Photo Editor</title>
+  <link rel="stylesheet" href="./style.css?v=6">
+
+  <style>
+    body {
+      min-height: 100vh;
+      padding: 40px 6%;
+      background: var(--cream);
+    }
+
+    .editor {
+      max-width: 850px;
+      margin: auto;
+      padding: 35px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+    }
+
+    .editor h1 {
+      font-size: 3rem;
+    }
+
+    .editor-intro {
+      margin-bottom: 28px;
+      color: var(--muted);
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .upload-card {
+      padding: 18px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+    }
+
+    .upload-card label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--gold-dark);
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .upload-card input {
+      width: 100%;
+    }
+
+    .preview {
+      width: 100%;
+      height: 220px;
+      margin-top: 12px;
+      object-fit: cover;
+      background: var(--nude);
+      border: 1px solid var(--line);
+    }
+
+    .editor-note {
+      margin-top: 25px;
+      padding: 16px;
+      background: var(--nude);
+      color: var(--ink);
+      font-size: .88rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 18px 4%;
+      }
+
+      .editor {
+        padding: 20px;
+      }
+
+      .upload-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<style>
+/* Styles for the starter page. They only apply to its own classes. */
+.hello-page {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f5f2ed;
+  color: #1b1817;
+}
+
+.hello-card {
+  max-width: 28rem;
+  margin: 1.5rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.hello-card h1 {
+  margin-top: 0;
+  color: #c2560c;
+}
+
+.hello-card button {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: #fe9615;
+  color: #1b1817;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="editor">
+  <p class="eyebrow">PHOTO MANAGEMENT</p>
+  <h1>Photo <i>Editor</i></h1>
+
+  <p class="editor-intro">
+    Select photos to preview them before uploading them to GitHub.
+  </p>
+
+  <div class="upload-grid">
+
+    <section class="upload-card">
+      <label for="backgroundUpload">HERO BACKGROUND</label>
+      <input id="backgroundUpload" type="file" accept="image/*">
+      <img class="preview" id="backgroundPreview" alt="Background preview">
+    </section>
+
+    <section class="upload-card">
+      <label for="photo1Upload">GALLERY PHOTO 1</label>
+      <input id="photo1Upload" type="file" accept="image/*">
+      <img class="preview" id="photo1Preview" alt="Photo one preview">
+    </section>
+
+    <section class="upload-card">
+      <label for="photo2Upload">GALLERY PHOTO 2</label>
+      <input id="photo2Upload" type="file" accept="image/*">
+      <img class="preview" id="photo2Preview" alt="Photo two preview">
+    </section>
+
+    <section class="upload-card">
+      <label for="photo3Upload">GALLERY PHOTO 3</label>
+      <input id="photo3Upload" type="file" accept="image/*">
+      <img class="preview" id="photo3Preview" alt="Photo three preview">
+    </section>
+
+  </div>
+
+  <div class="editor-note">
+    <strong>Important:</strong> These previews only appear in your browser.
+    Upload your selected images to the GitHub <code>images</code> folder
+    using these filenames:
+    <code>background.jpg</code>,
+    <code>photo-1.jpg</code>,
+    <code>photo-2.jpg</code>, and
+    <code>photo-3.jpg</code>.
+  </div>
+
+  <a class="gold-button" href="./index.html">BACK TO INVITATION</a>
+</main>
+
+<script>
+const previewPairs = [
+  ["backgroundUpload", "backgroundPreview"],
+  ["photo1Upload", "photo1Preview"],
+  ["photo2Upload", "photo2Preview"],
+  ["photo3Upload", "photo3Preview"]
+];
+
+const activeUrls = new Map();
+
+previewPairs.forEach(([inputId, previewId]) => {
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
+
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image.");
+      input.value = "";
+      return;
+    }
+
+    if (activeUrls.has(previewId)) {
+      URL.revokeObjectURL(activeUrls.get(previewId));
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    activeUrls.set(previewId, objectUrl);
+    preview.src = objectUrl;
+  });
+});
+
+window.addEventListener("beforeunload", () => {
+  activeUrls.forEach(url => URL.revokeObjectURL(url));
+});
+</script>
+
+<script>
+// Script for the starter page. It does nothing if the button isn't there.
+const button = document.getElementById('greet');
+const message = document.getElementById('message');
+let clicks = 0;
+
+if (button && message) {
+  button.addEventListener('click', () => {
+    clicks += 1;
+    message.textContent = `Hello! You clicked ${clicks} time${clicks === 1 ? '' : 's'}.`;
+    console.log('Button clicked', clicks);
+  });
+}
+
+</script>
+</body>
+</html>
