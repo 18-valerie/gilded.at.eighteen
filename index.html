@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5eee7">
+  <meta name="description" content="A personalized invitation and role reveal.">
+  <title>A Night to Remember | The Debut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#home">THE DEBUT <span>✦</span></a>
+    <a class="nav-link" href="#discover">DISCOVER YOUR ROLE</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <!-- Replace assets/hero.jpg with your own image, or change the src to an image URL. -->
+      <div class="hero-image-wrap">
+        <img class="hero-image" src="assets/hero.jpg" alt="Celebration floral and candle arrangement"
+             onerror="this.parentElement.classList.add('no-image'); this.remove();">
+        <div class="hero-image-placeholder" aria-hidden="true">
+          <span class="placeholder-flower">✿</span>
+          <span>YOUR PHOTO GOES HERE</span>
+          <small>Add your image as <b>assets/hero.jpg</b></small>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">AN INVITATION TO CELEBRATE</p>
+        <h1>A Night<br><em>to Remember</em></h1>
+        <div class="ornament"><span></span> ✦ <span></span></div>
+        <p class="hero-description">An evening of love, laughter, and treasured memories.</p>
+        <p class="celebrant">CELEBRATING <strong>[ CELEBRANT'S NAME ]</strong></p>
+        <a class="button button-outline" href="#discover">FIND YOUR ROLE <span>↓</span></a>
+      </div>
+      <div class="hero-bottom">[ EVENT DATE ] <span>•</span> [ VENUE ]</div>
+    </section>
+
+    <section class="intro section-pad">
+      <p class="eyebrow">A PLACE IN THIS CELEBRATION</p>
+      <h2>You're part of<br><em>our story.</em></h2>
+      <p class="intro-text">Some moments become unforgettable because of the people who share them. We have a special role in mind for you. Enter your name below to discover yours.</p>
+      <div class="fine-line"></div>
+    </section>
+
+    <section class="role-section section-pad" id="discover">
+      <div class="role-card">
+        <p class="eyebrow">A LITTLE SURPRISE AWAITS</p>
+        <h2>Discover Your <em>Role</em></h2>
+        <p class="role-instructions">Type your first name to reveal your special part in the celebration.</p>
+        <form id="roleForm" novalidate>
+          <label for="guestName">YOUR NAME</label>
+          <div class="input-row">
+            <input id="guestName" name="guestName" type="text" placeholder="e.g. Celestine" autocomplete="given-name" required>
+            <button class="button" type="submit">REVEAL <span>✦</span></button>
+          </div>
+        </form>
+        <div id="roleResult" class="result" aria-live="polite" hidden></div>
+        <p class="small-note">Having trouble finding your name? Please contact the organizer.</p>
+      </div>
+      <div class="side-note"><span>✦</span><p>With love,<br><em>[ Celebrant's Name ]</em></p></div>
+    </section>
+
+    <section class="details section-pad">
+      <p class="eyebrow">SAVE THE DATE</p>
+      <h2>The <em>Celebration</em></h2>
+      <div class="details-grid">
+        <div><span>WHEN</span><strong>[ DATE ]</strong><p>[ TIME ]</p></div>
+        <div><span>WHERE</span><strong>[ VENUE ]</strong><p>[ ADDRESS ]</p></div>
+        <div><span>DRESS CODE</span><strong>[ ATTIRE ]</strong><p>We can't wait to see you.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-ornament">✦</div>
+    <p>MADE WITH LOVE · [ YEAR ]</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
