@@ -326,6 +326,50 @@ h2 em {
   font-style: italic;
 }
 
+/* PHOTOS GALLERY */
+
+.photos-section {
+  background: var(--ivory);
+}
+
+.photos-copy {
+  margin: 0 auto 35px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.photo-gallery {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.photo-item {
+  display: block;
+  padding: 8px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  outline: 1px solid rgba(183, 125, 117, 0.2);
+  outline-offset: 4px;
+  overflow: hidden;
+  transition: transform 0.25s;
+}
+
+.photo-item:hover {
+  transform: translateY(-4px);
+}
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* VENUE */
+
 .venue {
   background: var(--ivory);
 }
@@ -566,6 +610,16 @@ footer > p:nth-of-type(2) {
 
   .venue-card {
     padding: 40px 15px;
+  }
+
+  .photo-gallery {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 18px;
+  }
+
+  .photo-item img {
+    aspect-ratio: 4 / 3;
   }
 }
 
