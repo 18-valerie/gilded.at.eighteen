@@ -72,16 +72,18 @@ const guests = {
   "edlyn misa": ["18 Shots"]
 };
 
+// NORMALIZE NAMES
 function normalizeName(name) {
   return String(name)
-    .normalize("NFKC")
-    .toLocaleLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
     .trim()
     .replace(/[.,]/g, "")
     .replace(/\s+/g, " ");
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
 
   // GUEST ROLE CHECKER
   const roleForm = document.getElementById("roleForm");
@@ -89,10 +91,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const roleResult = document.getElementById("roleResult");
 
   if (roleForm && guestName && roleResult) {
-    roleForm.addEventListener("submit", (event) => {
+
+    roleForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
       const enteredName = normalizeName(guestName.value);
+
       roleResult.replaceChildren();
 
       if (!enteredName) {
@@ -100,11 +104,11 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const matched = Object.entries(guests).find(
-        ([name]) => normalizeName(name) === enteredName
-      );
+      const matchedName = Object.keys(guests).find(function (name) {
+        return normalizeName(name) === enteredName;
+      });
 
-      if (!matched) {
+      if (!matchedName) {
         showMessage(
           "We couldn't find your name. Please check the spelling and try again."
         );
@@ -122,13 +126,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const list = document.createElement("ul");
 
-      matched[1].forEach((role) => {
+      guests[matchedName].forEach(function (role) {
         const item = document.createElement("li");
         item.textContent = role;
         list.appendChild(item);
       });
 
-      card.append(heading, description, list);
+      card.appendChild(heading);
+      card.appendChild(description);
+      card.appendChild(list);
+
       roleResult.appendChild(card);
     });
 
@@ -138,12 +145,13 @@ document.addEventListener("DOMContentLoaded", () => {
       element.textContent = message;
       roleResult.appendChild(element);
     }
+
+  } else {
+    console.warn("Guest checker elements are missing from the HTML.");
   }
 
-  // COUNTDOWN — PHILIPPINE TIME
-  const eventTime = new Date(
-    "2027-01-16T18:00:00+08:00"
-  ).getTime();
+  // COUNTDOWN
+  const eventTime = new Date("2027-01-16T18:00:00+08:00").getTime();
 
   const days = document.getElementById("days");
   const hours = document.getElementById("hours");
@@ -172,4 +180,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateCountdown();
   setInterval(updateCountdown, 1000);
+
 });
