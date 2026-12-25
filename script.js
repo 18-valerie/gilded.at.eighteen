@@ -1,7 +1,7 @@
 
- // ========================================
- // ALWAYS START AT THE TOP OF THE PAGE
- // ========================================
+// ========================================
+// ALWAYS START AT THE TOP OF THE PAGE
+// ========================================
 
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
@@ -28,10 +28,121 @@ window.addEventListener("pageshow", resetPagePosition);
 
 
 // ========================================
+// ENVELOPE OPENING AND BACKGROUND MUSIC
+// ========================================
+
+const envelopeScreen = document.getElementById("envelopeScreen");
+const envelope = document.getElementById("envelope");
+const openInvitationButton = document.getElementById("openInvitation");
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicControl = document.getElementById("musicControl");
+
+let invitationOpened = false;
+
+if (backgroundMusic) {
+  backgroundMusic.loop = true;
+  backgroundMusic.volume = 0.45;
+}
+
+function updateMusicButton() {
+  if (!musicControl || !backgroundMusic) return;
+
+  const isPlaying = !backgroundMusic.paused;
+
+  musicControl.classList.toggle("is-playing", isPlaying);
+  musicControl.setAttribute("aria-pressed", String(isPlaying));
+  musicControl.setAttribute(
+    "aria-label",
+    isPlaying ? "Pause background music" : "Play background music"
+  );
+
+  const musicLabel = musicControl.querySelector(".music-label");
+
+  if (musicLabel) {
+    musicLabel.textContent = isPlaying ? "MUSIC ON" : "MUSIC OFF";
+  }
+}
+
+function startBackgroundMusic() {
+  if (!backgroundMusic) return;
+
+  const playAttempt = backgroundMusic.play();
+
+  if (playAttempt && typeof playAttempt.then === "function") {
+    playAttempt
+      .then(updateMusicButton)
+      .catch(function () {
+        updateMusicButton();
+      });
+  } else {
+    updateMusicButton();
+  }
+}
+
+function openInvitation() {
+  if (invitationOpened) return;
+
+  invitationOpened = true;
+
+  if (openInvitationButton) {
+    openInvitationButton.disabled = true;
+    openInvitationButton.textContent = "OPENING...";
+  }
+
+  if (envelope) {
+    envelope.classList.add("is-opening");
+  }
+
+  // Music begins after the visitor clicks the envelope.
+  startBackgroundMusic();
+
+  // Reveal the existing invitation after the envelope animation.
+  window.setTimeout(function () {
+    if (envelopeScreen) {
+      envelopeScreen.classList.add("is-hidden");
+    }
+
+    document.body.classList.remove("invitation-locked");
+
+    if (musicControl) {
+      musicControl.hidden = false;
+      updateMusicButton();
+    }
+  }, 1300);
+}
+
+if (openInvitationButton) {
+  openInvitationButton.addEventListener("click", openInvitation);
+}
+
+
+// ========================================
+// MUSIC PLAY / PAUSE CONTROL
+// ========================================
+
+if (musicControl && backgroundMusic) {
+  musicControl.addEventListener("click", function () {
+    if (backgroundMusic.paused) {
+      startBackgroundMusic();
+    } else {
+      backgroundMusic.pause();
+      updateMusicButton();
+    }
+  });
+
+  backgroundMusic.addEventListener("play", updateMusicButton);
+  backgroundMusic.addEventListener("pause", updateMusicButton);
+  backgroundMusic.addEventListener("error", updateMusicButton);
+}
+
+
+// ========================================
 // GUEST ROLE ASSIGNMENTS
 // ========================================
 
 const guests = {
+
   // 18 ROSES
   "vladimir bergavera": ["18 Roses"],
   "abdul rahman ali miya": ["18 Roses"],
