@@ -1,228 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f2e9">
-  <title>Valerie: Gilded at 18</title>
-  <meta name="description" content="Valerie: Gilded at 18 — a debut celebration on January 16, 2027.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f2e9">
+<title>Valerie: Gilded at 18</title>
+<meta name="description" content="Valerie: Gilded at 18 — a debut celebration on January 16, 2027.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+<link rel="stylesheet" href="./style.css">
+<script src="./script.js" defer></script>
 </head>
 
-<body>
-  <header class="topbar">
-    <a class="monogram" href="#home">V.</a>
+<body class="invitation-locked">
 
-    <nav aria-label="Main navigation">
-      <a href="#details">THE DETAILS</a>
-      <a href="#countdown-section">COUNTDOWN</a>
-      <a href="#photos">PHOTOS</a>
-      <a href="#venue">VENUE</a>
-      <a href="#guest-search">YOUR ROLE</a>
-    </nav>
+<!-- ========================================
+     OPENING ENVELOPE
+======================================== -->
 
-    <a class="nav-rsvp" href="https://docs.google.com/forms/d/e/1FAIpQLSdXuJvK-xT2EVMdQuvE9BmpOmVt2cB0CozvXGaFIQFNWeCqhw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">RSVP</a>
-  </header>
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="envelope-content">
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-frame">
-        <p class="eyebrow">A NIGHT TO REMEMBER</p>
-        <div class="ornament">✦</div>
-        <p class="hero-small">PLEASE JOIN US IN CELEBRATING</p>
+    <p class="eyebrow">A LITTLE SOMETHING, SEALED JUST FOR YOU</p>
 
-        <h1>A Golden<br><em>Celebration</em></h1>
+    <div class="envelope" id="envelope">
+      <div class="envelope-back"></div>
 
-        <div class="gold-line"></div>
-
-        <p class="hero-date">
-          JANUARY 16, 2027 <span>·</span> 6:00 IN THE EVENING
-        </p>
-
-        <p class="hero-note">
-          An evening of gratitude, laughter, and beautiful memories.
-        </p>
-
-        <a class="gold-button" href="#details">EXPLORE THE INVITATION</a>
+      <div class="envelope-letter">
+        <p class="letter-small">YOU ARE CORDIALLY INVITED TO</p>
+        <p class="letter-name">Valerie's</p>
+        <p class="letter-title">Gilded at 18</p>
+        <span class="letter-star">✦</span>
       </div>
 
-      <div class="hero-side-note">A SPECIAL OCCASION · 2027</div>
-    </section>
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
 
-    <section class="intro section-padding" id="details">
-      <p class="eyebrow">WITH LOVE AND GRATITUDE</p>
-
-      <h2>It would mean so much<br>to have you <em>there.</em></h2>
-
-      <p class="intro-copy">
-        Some moments become more meaningful because of the people
-        we share them with. Join us for an evening filled with
-        celebration, warmth, and memories to treasure.
-      </p>
-
-      <div class="details-grid">
-        <div class="detail-item">
-          <span class="detail-number">01</span>
-          <p class="eyebrow">DATE</p>
-          <h3>January 16, 2027</h3>
-          <p>Saturday</p>
-        </div>
-
-        <div class="detail-item">
-          <span class="detail-number">02</span>
-          <p class="eyebrow">TIME</p>
-          <h3>6:00 PM</h3>
-          <p>Philippine Time</p>
-        </div>
-
-        <div class="detail-item">
-          <span class="detail-number">03</span>
-          <p class="eyebrow">VENUE</p>
-          <h3>Sandara's Terrace</h3>
-          <p>Events Place Rental</p>
-        </div>
+      <div class="wax-seal">
+        <span>V.</span>
       </div>
-    </section>
+    </div>
 
-    <section class="countdown-section section-padding" id="countdown-section">
-      <p class="eyebrow">UNTIL THE BIG NIGHT</p>
-
-      <h2>The countdown <em>begins.</em></h2>
-
-      <div class="countdown" id="countdown">
-        <div class="time-unit">
-          <span id="days">00</span>
-          <small>DAYS</small>
-        </div>
-
-        <div class="time-unit">
-          <span id="hours">00</span>
-          <small>HOURS</small>
-        </div>
-
-        <div class="time-unit">
-          <span id="minutes">00</span>
-          <small>MINUTES</small>
-        </div>
-
-        <div class="time-unit">
-          <span id="seconds">00</span>
-          <small>SECONDS</small>
-        </div>
-      </div>
-
-      <p class="countdown-caption">
-        A beautiful evening is on its way.
-      </p>
-    </section>
-
-    <!-- PHOTOS GALLERY -->
-    <section class="photos-section section-padding" id="photos">
-      <p class="eyebrow">A FEW MOMENTS</p>
-
-      <h2>Through the <em>years.</em></h2>
-
-      <p class="photos-copy">
-        A little collection of memories worth keeping.
-      </p>
-
-      <div class="photo-gallery">
-        <a class="photo-item" href="./images/photo-1.jpg" target="_blank" rel="noopener noreferrer">
-          <img src="./images/photo-1.jpg" alt="Valerie — photo 1" loading="lazy">
-        </a>
-
-        <a class="photo-item" href="./images/photo-2.jpg" target="_blank" rel="noopener noreferrer">
-          <img src="./images/photo-2.jpg" alt="Valerie — photo 2" loading="lazy">
-        </a>
-
-        <a class="photo-item" href="./images/photo-3.jpg" target="_blank" rel="noopener noreferrer">
-          <img src="./images/photo-3.jpg" alt="Valerie — photo 3" loading="lazy">
-        </a>
-      </div>
-    </section>
-
-    <section class="venue section-padding" id="venue">
-      <p class="eyebrow">WHERE WE'LL MEET</p>
-
-      <h2>Find your way <em>to us.</em></h2>
-
-      <div class="venue-card">
-        <div class="venue-mark">✦</div>
-
-        <p class="eyebrow">THE CELEBRATION WILL BE HELD AT</p>
-
-        <h3>Sandara's Terrace<br>Events Place Rental</h3>
-
-        <p class="venue-description">
-          We look forward to welcoming you.
-        </p>
-
-        <a class="gold-button" href="https://maps.app.goo.gl/Q1jZ7b1GZ2iGyZGY8" target="_blank" rel="noopener noreferrer">
-          VIEW MAP
-        </a>
-      </div>
-    </section>
-
-    <section class="guest-section section-padding" id="guest-search">
-      <p class="eyebrow">A LITTLE SOMETHING JUST FOR YOU</p>
-
-      <h2>Your place in the celebration.</h2>
-
-      <p class="guest-copy">
-        Enter your full name (no middle initial) below to see your assigned role.
-      </p>
-
-      <form id="roleForm" class="guest-form">
-        <label for="guestName">YOUR FULL NAME</label>
-
-        <input
-          id="guestName"
-          name="guestName"
-          type="text"
-          placeholder="Enter your name"
-          autocomplete="name"
-          required
-        >
-
-        <button class="gold-button search-button" type="submit">
-          FIND MY ROLE
-        </button>
-      </form>
-
-      <div id="roleResult" class="role-result" aria-live="polite"></div>
-    </section>
-
-    <section class="rsvp-section section-padding">
-      <p class="eyebrow">KINDLY RESPOND</p>
-
-      <h2>We hope to see <em>you there.</em></h2>
-
-      <p>
-        Your presence will make this celebration even more special.
-      </p>
-
-      <a class="gold-button" href="https://docs.google.com/forms/d/e/1FAIpQLSdXuJvK-xT2EVMdQuvE9BmpOmVt2cB0CozvXGaFIQFNWeCqhw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
-        CONFIRM YOUR ATTENDANCE
-      </a>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-ornament">✦</div>
-
-    <p class="footer-title">A Golden Celebration</p>
-
-    <p>JANUARY 16, 2027 · 6:00 PM</p>
-
-    <p class="copyright">
-      MADE TO CELEBRATE A BEAUTIFUL MILESTONE
+    <p class="envelope-instruction">
+      An invitation awaits.
     </p>
-  </footer>
+
+    <button
+      type="button"
+      class="gold-button envelope-open-button"
+      id="openInvitation"
+    >
+      OPEN YOUR INVITATION
+    </button>
+
+    <p class="envelope-date">
+      JANUARY 16, 2027 · 6:00 PM
+    </p>
+
+  </div>
+</div>
+
+
+<!-- ========================================
+     BACKGROUND MUSIC
+======================================== -->
+
+<audio id="backgroundMusic" src="./music.mp3" preload="none" loop></audio>
+
+<button
+  type="button"
+  class="music-control"
+  id="musicControl"
+  aria-label="Pause background music"
+  aria-pressed="true"
+  hidden
+>
+  <span class="music-icon">♫</span>
+  <span class="music-label">MUSIC ON</span>
+</button>
+
+
+<!-- ========================================
+     EXISTING INVITATION
+======================================== -->
+
+<header class="topbar">
+<a class="monogram" href="#home">V.</a>
+
+<nav aria-label="Main navigation">
+<a href="#details">THE DETAILS</a>
+<a href="#countdown-section">COUNTDOWN</a>
+<a href="#photos">PHOTOS</a>
+<a href="#venue">VENUE</a>
+<a href="#guest-search">YOUR ROLE</a>
+</nav>
+
+<a class="nav-rsvp" href="https://docs.google.com/forms/d/e/1FAIpQLSdXuJvK-xT2EVMdQuvE9BmpOmVt2cB0CozvXGaFIQFNWeCqhw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">RSVP</a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-frame">
+<p class="eyebrow">A NIGHT TO REMEMBER</p>
+<div class="ornament">✦</div>
+<p class="hero-small">PLEASE JOIN US IN CELEBRATING</p>
+
+<h1>A Golden<br><em>Celebration</em></h1>
+
+<div class="gold-line"></div>
+
+<p class="hero-date">
+JANUARY 16, 2027 <span>·</span> 6:00 IN THE EVENING
+</p>
+
+<p class="hero-note">
+An evening of gratitude, laughter, and beautiful memories.
+</p>
+
+<a class="gold-button" href="#details">EXPLORE THE INVITATION</a>
+</div>
+
+<div class="hero-side-note">A SPECIAL OCCASION · 2027</div>
+</section>
+
+
+<section class="intro section-padding" id="details">
+<p class="eyebrow">WITH LOVE AND GRATITUDE</p>
+
+<h2>It would mean so much<br>to have you <em>there.</em></h2>
+
+<p class="intro-copy">
+Some moments become more meaningful because of the people
+we share them with. Join us for an evening filled with
+celebration, warmth, and memories to treasure.
+</p>
+
+<div class="details-grid">
+<div class="detail-item">
+<span class="detail-number">01</span>
+<p class="eyebrow">DATE</p>
+<h3>January 16, 2027</h3>
+<p>Saturday</p>
+</div>
+
+<div class="detail-item">
+<span class="detail-number">02</span>
+<p class="eyebrow">TIME</p>
+<h3>6:00 PM</h3>
+<p>Philippine Time</p>
+</div>
+
+<div class="detail-item">
+<span class="detail-number">03</span>
+<p class="eyebrow">VENUE</p>
+<h3>Sandara's Terrace</h3>
+<p>Events Place Rental</p>
+</div>
+</div>
+</section>
+
+
+<section class="countdown-section section-padding" id="countdown-section">
+<p class="eyebrow">UNTIL THE BIG NIGHT</p>
+
+<h2>The countdown <em>begins.</em></h2>
+
+<div class="countdown" id="countdown">
+<div class="time-unit">
+<span id="days">00</span>
+<small>DAYS</small>
+</div>
+
+<div class="time-unit">
+<span id="hours">00</span>
+<small>HOURS</small>
+</div>
+
+<div class="time-unit">
+<span id="minutes">00</span>
+<small>MINUTES</small>
+</div>
+
+<div class="time-unit">
+<span id="seconds">00</span>
+<small>SECONDS</small>
+</div>
+</div>
+
+<p class="countdown-caption">
+A beautiful evening is on its way.
+</p>
+</section>
+
+
+<!-- PHOTOS GALLERY -->
+
+<section class="photos-section section-padding" id="photos">
+<p class="eyebrow">A FEW MOMENTS</p>
+
+<h2>Through the <em>years.</em></h2>
+
+<p class="photos-copy">
+A little collection of memories worth keeping.
+</p>
+
+<div class="photo-gallery">
+<a class="photo-item" href="./images/photo-1.jpg" target="_blank" rel="noopener noreferrer">
+<img src="./images/photo-1.jpg" alt="Valerie — photo 1" loading="lazy">
+</a>
+
+<a class="photo-item" href="./images/photo-2.jpg" target="_blank" rel="noopener noreferrer">
+<img src="./images/photo-2.jpg" alt="Valerie — photo 2" loading="lazy">
+</a>
+
+<a class="photo-item" href="./images/photo-3.jpg" target="_blank" rel="noopener noreferrer">
+<img src="./images/photo-3.jpg" alt="Valerie — photo 3" loading="lazy">
+</a>
+</div>
+</section>
+
+
+<!-- VENUE -->
+
+<section class="venue section-padding" id="venue">
+<p class="eyebrow">WHERE WE'LL MEET</p>
+
+<h2>Find your way <em>to us.</em></h2>
+
+<div class="venue-card">
+<div class="venue-mark">✦</div>
+
+<p class="eyebrow">THE CELEBRATION WILL BE HELD AT</p>
+
+<h3>Sandara's Terrace<br>Events Place Rental</h3>
+
+<p class="venue-description">
+We look forward to welcoming you.
+</p>
+
+<a class="gold-button" href="https://maps.app.goo.gl/Q1jZ7b1GZ2iGyZGY8" target="_blank" rel="noopener noreferrer">
+VIEW MAP
+</a>
+</div>
+</section>
+
+
+<!-- GUEST ROLE CHECKER -->
+
+<section class="guest-section section-padding" id="guest-search">
+<p class="eyebrow">A LITTLE SOMETHING JUST FOR YOU</p>
+
+<h2>Your place in the celebration.</h2>
+
+<p class="guest-copy">
+Enter your full name (no middle initial) below to see your assigned role.
+</p>
+
+<form id="roleForm" class="guest-form">
+<label for="guestName">YOUR FULL NAME</label>
+
+<input
+id="guestName"
+name="guestName"
+type="text"
+placeholder="Enter your name"
+autocomplete="name"
+required
+>
+
+<button class="gold-button search-button" type="submit">
+FIND MY ROLE
+</button>
+</form>
+
+<div id="roleResult" class="role-result" aria-live="polite"></div>
+</section>
+
+
+<!-- RSVP -->
+
+<section class="rsvp-section section-padding">
+<p class="eyebrow">KINDLY RESPOND</p>
+
+<h2>We hope to see <em>you there.</em></h2>
+
+<p>
+Your presence will make this celebration even more special.
+</p>
+
+<a class="gold-button" href="https://docs.google.com/forms/d/e/1FAIpQLSdXuJvK-xT2EVMdQuvE9BmpOmVt2cB0CozvXGaFIQFNWeCqhw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+CONFIRM YOUR ATTENDANCE
+</a>
+</section>
+
+</main>
+
+
+<footer>
+<div class="footer-ornament">✦</div>
+
+<p class="footer-title">A Golden Celebration</p>
+
+<p>JANUARY 16, 2027 · 6:00 PM</p>
+
+<p class="copyright">
+MADE TO CELEBRATE A BEAUTIFUL MILESTONE
+</p>
+</footer>
+
 </body>
 </html>
