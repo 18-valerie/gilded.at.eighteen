@@ -14,4 +14,5 @@ A golden celebration of Valerie's 18th birthday.
 - `images/` - Website photos
 - `music.mp3` - Background music
 
-Hosted with GitHub Pages. :)
+Hosted with GitHub Pages. 
+Assisted by CGPT. :)
