@@ -226,15 +226,10 @@ font-weight: 500;
 line-height: 1.05;
 }
 
+/* ALTERNATING SECTION BACKGROUNDS */
+
 .intro {
 background: var(--ivory);
-}
-
-.intro-copy {
-max-width: 550px;
-margin: 0 auto;
-color: var(--muted);
-font-size: 13px;
 }
 
 .details-grid {
@@ -276,119 +271,11 @@ color: var(--muted);
 font-size: 12px;
 }
 
-.countdown-section {
-background: #eee2d3;
-border-top: 1px solid var(--line);
-border-bottom: 1px solid var(--line);
-}
-
-.countdown {
-max-width: 700px;
-margin: 40px auto 20px;
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 14px;
-}
-
-.time-unit {
-padding: 22px 8px;
-border-top: 1px solid var(--gold);
-border-bottom: 1px solid var(--gold);
-background: rgba(255, 255, 255, 0.28);
-}
-
-.time-unit span {
-display: block;
-color: var(--gold-dark);
-font-family: "Cormorant Garamond", serif;
-font-size: clamp(38px, 6vw, 57px);
-line-height: 1.1;
-}
-
-.time-unit small {
-color: var(--rose);
-font-size: 9px;
-font-weight: 700;
-letter-spacing: 2px;
-}
-
-/* PHOTOS GALLERY */
-
-.photos-section {
-background: var(--ivory);
-}
-
-.photos-copy {
-margin: 0 auto 35px;
+.intro-copy {
+max-width: 550px;
+margin: 0 auto;
 color: var(--muted);
 font-size: 13px;
-}
-
-.photo-gallery {
-max-width: 1000px;
-margin: 0 auto;
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 22px;
-}
-
-.photo-item {
-display: block;
-padding: 8px;
-background: var(--cream);
-border: 1px solid var(--line);
-outline: 1px solid rgba(183, 125, 117, 0.2);
-outline-offset: 4px;
-overflow: hidden;
-transition: transform 0.25s;
-}
-
-.photo-item:hover {
-transform: translateY(-4px);
-}
-
-.photo-item img {
-display: block;
-width: 100%;
-aspect-ratio: 4 / 5;
-object-fit: cover;
-}
-
-/* VENUE */
-
-.venue {
-background: var(--ivory);
-}
-
-.venue-card {
-max-width: 650px;
-margin: 35px auto 0;
-padding: 55px 25px;
-background: var(--cream);
-border: 1px solid var(--line);
-outline: 1px solid rgba(183, 125, 117, 0.25);
-outline-offset: 7px;
-}
-
-.venue-mark {
-color: var(--rose);
-font-size: 28px;
-margin-bottom: 20px;
-}
-
-.venue-card h3 {
-margin: 18px 0 10px;
-color: var(--gold-dark);
-font-family: "Cormorant Garamond", serif;
-font-size: clamp(32px, 5vw, 45px);
-font-weight: 500;
-line-height: 1.05;
-}
-
-.venue-description {
-margin-bottom: 25px;
-color: var(--muted);
-font-size: 12px;
 }
 
 .guest-section {
@@ -474,8 +361,127 @@ color: var(--muted);
 font-size: 13px;
 }
 
-.rsvp-section {
+/* VENUE */
+
+.venue {
+background: #f8f2e9;
+}
+
+.venue-card {
+max-width: 650px;
+margin: 35px auto 0;
+padding: 55px 25px;
+background: var(--cream);
+border: 1px solid var(--line);
+outline: 1px solid rgba(183, 125, 117, 0.25);
+outline-offset: 7px;
+}
+
+.venue-mark {
+color: var(--rose);
+font-size: 28px;
+margin-bottom: 20px;
+}
+
+.venue-card h3 {
+margin: 18px 0 10px;
+color: var(--gold-dark);
+font-family: "Cormorant Garamond", serif;
+font-size: clamp(32px, 5vw, 45px);
+font-weight: 500;
+line-height: 1.05;
+}
+
+.venue-description {
+margin-bottom: 25px;
+color: var(--muted);
+font-size: 12px;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+background: #eee2d3;
+border-top: 1px solid var(--line);
+border-bottom: 1px solid var(--line);
+}
+
+.countdown {
+max-width: 700px;
+margin: 40px auto 20px;
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 14px;
+}
+
+.time-unit {
+padding: 22px 8px;
+border-top: 1px solid var(--gold);
+border-bottom: 1px solid var(--gold);
+background: rgba(255, 255, 255, 0.28);
+}
+
+.time-unit span {
+display: block;
+color: var(--gold-dark);
+font-family: "Cormorant Garamond", serif;
+font-size: clamp(38px, 6vw, 57px);
+line-height: 1.1;
+}
+
+.time-unit small {
+color: var(--rose);
+font-size: 9px;
+font-weight: 700;
+letter-spacing: 2px;
+}
+
+/* PHOTOS GALLERY */
+
+.photos-section {
 background: var(--ivory);
+}
+
+.photos-copy {
+margin: 0 auto 35px;
+color: var(--muted);
+font-size: 13px;
+}
+
+.photo-gallery {
+max-width: 1000px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 22px;
+}
+
+.photo-item {
+display: block;
+padding: 8px;
+background: var(--cream);
+border: 1px solid var(--line);
+outline: 1px solid rgba(183, 125, 117, 0.2);
+outline-offset: 4px;
+overflow: hidden;
+transition: transform 0.25s;
+}
+
+.photo-item:hover {
+transform: translateY(-4px);
+}
+
+.photo-item img {
+display: block;
+width: 100%;
+aspect-ratio: 4 / 5;
+object-fit: cover;
+}
+
+/* RSVP */
+
+.rsvp-section {
+background: #f0e4d7;
 }
 
 .rsvp-section > p:not(.eyebrow) {
