@@ -7,10 +7,11 @@ A golden celebration of Valerie's 18th birthday.
 **Venue:** Sandara's Terrace Events Place Rental
 
 ## Files
-- `index.html` — Public invitation
-- `editor.html` — Private editor preview
-- `style.css` — Website styling
-- `script.js` — Guest checker and countdown
-- `images/` — Website photos
+- `index.html` - Public invitation
+- `editor.html` - Private editor preview
+- `style.css` - Website styling
+- `script.js` - Guest checker and countdown
+- `images/` - Website photos
+- `music.mp3` - Background music
 
-Hosted with GitHub Pages.
+Hosted with GitHub Pages. :)
